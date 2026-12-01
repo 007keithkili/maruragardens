@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Experiences — Marura Gardens</title>
+<meta name="description" content="Eight curated experiences at Marura Gardens in Kenya's North Rift — garden weddings, safari glamping, classic car Sundays, engagement ceremonies, corporate retreats, outdoor cinema and more." />
+<meta name="theme-color" content="#12302a" />
+<meta property="og:title" content="Experiences — Marura Gardens" />
+<meta property="og:description" content="Garden ceremonies, safari glamping, classic car Sundays and bonfire cinema — eight ways to spend your time at Marura Gardens." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   00 · DESIGN TOKENS
+   ══════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0a1310;
+  --forest:#12302a;
+  --forest-2:#1b4238;
+  --moss:#7c9070;
+  --bone:#f2ede2;
+  --paper:#faf7f0;
+  --gold:#c0a87a;
+  --gold-2:#e3d6ba;
+
+  --line:rgba(18,48,42,.16);
+  --line-d:rgba(250,247,240,.16);
+
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-2:cubic-bezier(.77,0,.18,1);
+  --gut:clamp(1.25rem,4vw,4.5rem);
+  --max:1480px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   01 · RESET & BASE
+   ══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--forest);
+  font-size:clamp(.95rem,.32vw + .87rem,1.05rem);
+  line-height:1.75;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+body.is-locked{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--forest);color:var(--paper)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+section[id],article[id]{scroll-margin-top:150px}
+
+/* ══════════════════════════════════════════════════════════
+   02 · TYPOGRAPHY SYSTEM
+   ══════════════════════════════════════════════════════════ */
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:300;
+  line-height:1.02;
+  letter-spacing:-.025em;
+  color:var(--forest);
+  text-wrap:balance;
+}
+h1{font-size:clamp(2.6rem,8.2vw,7.4rem);line-height:.94;letter-spacing:-.035em}
+h2{font-size:clamp(2.1rem,5vw,4.2rem)}
+h3{font-size:clamp(1.35rem,2.3vw,2rem);font-weight:400;line-height:1.12}
+h4{font-size:1rem;font-weight:500;font-family:var(--sans)}
+em{font-style:italic;color:var(--moss)}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-family:var(--mono);font-size:.66rem;font-weight:400;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:var(--moss);line-height:1;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.55;flex-shrink:0}
+.eyebrow i{font-style:normal;color:var(--gold);letter-spacing:.12em}
+.eyebrow--light{color:var(--gold-2)}
+.eyebrow--light i{color:var(--gold)}
+
+.sec-head{max-width:60ch;margin-bottom:clamp(2.5rem,5vw,4.5rem);display:grid;gap:1.3rem}
+.sec-head h2{margin-top:.2rem}
+.sec-head p{max-width:50ch;color:rgba(18,48,42,.68);font-size:1.02rem}
+
+/* ══════════════════════════════════════════════════════════
+   03 · BUTTONS & LINKS
+   ══════════════════════════════════════════════════════════ */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  gap:.8rem;padding:1.1rem 2.1rem;
+  font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;line-height:1;
+  border:1px solid currentColor;overflow:hidden;isolation:isolate;
+  transition:color .5s var(--ease),border-color .5s var(--ease);
+  white-space:nowrap;
+}
+.btn>span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.7rem}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  transform:translateY(101%);
+  transition:transform .62s var(--ease-2);
+}
+.btn:hover::before{transform:translateY(0)}
+.btn i{font-size:.72em;transition:transform .45s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn svg{width:1.05em;height:1.05em;flex-shrink:0;fill:currentColor;display:block}
+
+.btn--light{color:var(--paper);border-color:rgba(250,247,240,.45)}
+.btn--light::before{background:var(--paper)}
+.btn--light:hover{color:var(--forest);border-color:var(--paper)}
+
+.btn--dark{color:var(--forest);border-color:var(--forest)}
+.btn--dark::before{background:var(--forest)}
+.btn--dark:hover{color:var(--paper);border-color:var(--forest)}
+
+.btn--gold{color:var(--gold-2);border-color:rgba(192,168,122,.5)}
+.btn--gold::before{background:var(--gold)}
+.btn--gold:hover{color:var(--ink);border-color:var(--gold)}
+
+.link-arrow{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;
+  text-transform:uppercase;padding-block:.4rem;
+  border-bottom:1px solid currentColor;padding-bottom:.5rem;
+  transition:gap .4s var(--ease),color .4s var(--ease);
+  justify-self:start;
+}
+.link-arrow:hover{gap:1.2rem;color:var(--gold)}
+
+/* ══════════════════════════════════════════════════════════
+   04 · CURSOR / LOADER / PROGRESS
+   ══════════════════════════════════════════════════════════ */
+.cursor{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
+.cursor__dot{
+  position:absolute;translate:-50% -50%;
+  width:8px;height:8px;border-radius:50%;
+  background:#fff;mix-blend-mode:difference;
+  transition:width .4s var(--ease),height .4s var(--ease);
+}
+.cursor.is-on{opacity:1}
+.cursor.is-grow .cursor__dot{width:64px;height:64px}
+
+.loader{
+  position:fixed;inset:0;z-index:9999;background:var(--forest);
+  display:grid;place-items:center;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path 1.05s var(--ease-2);
+}
+.loader.is-done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.loader__inner{width:min(300px,68vw);text-align:center}
+.loader__brand{font-family:var(--display);font-size:1.55rem;letter-spacing:.06em;color:var(--gold-2)}
+.loader__bar{height:1px;background:rgba(250,247,240,.14);margin:1.7rem 0 1rem;overflow:hidden}
+.loader__bar i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+.loader__count{font-family:var(--mono);font-size:.66rem;letter-spacing:.28em;color:rgba(250,247,240,.45)}
+
+.progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:950;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .1s linear;
+}
+
+/* ══════════════════════════════════════════════════════════
+   05 · NAVIGATION
+   ══════════════════════════════════════════════════════════ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:900;
+  padding-block:1.6rem;color:var(--paper);
+  transition:padding .55s var(--ease),background .55s var(--ease),
+             color .55s var(--ease),box-shadow .55s var(--ease);
+}
+.nav.is-scrolled{
+  padding-block:.8rem;
+  background:rgba(250,247,240,.86);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  backdrop-filter:blur(20px) saturate(1.5);
+  color:var(--forest);
+  box-shadow:0 1px 0 rgba(18,48,42,.09);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+
+.logo{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-family:var(--display);
+  font-size:clamp(1.02rem,2.5vw,1.45rem);
+  letter-spacing:-.01em;font-weight:400;
+  min-width:0;
+}
+.logo__mark{
+  width:clamp(38px,4.6vw,48px);
+  height:clamp(38px,4.6vw,48px);
+  flex-shrink:0;
+  object-fit:cover;object-position:center;
+  border-radius:12px;
+  background:var(--forest);
+  border:1px solid rgba(192,168,122,.5);
+  box-shadow:0 8px 20px -12px rgba(10,19,16,.75);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease);
+}
+.logo:hover .logo__mark{
+  transform:scale(1.06) rotate(-6deg);
+  box-shadow:0 12px 26px -12px rgba(10,19,16,.85);
+}
+@media (max-width:400px){ .logo span{font-size:.95rem} }
+
+.nav__links{display:flex;align-items:center;gap:2.1rem}
+.nav__links a{
+  position:relative;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.19em;text-transform:uppercase;opacity:.82;
+  transition:opacity .4s var(--ease);
+}
+.nav__links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;
+  background:var(--gold);transition:width .45s var(--ease);
+}
+.nav__links a:hover{opacity:1}
+.nav__links a:hover::after,
+.nav__links a.is-active::after{width:100%}
+.nav__links a.is-active{opacity:1}
+
+.nav__cta{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;padding:.8rem 1.5rem;border:1px solid currentColor;
+  transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease);
+}
+.nav__cta:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+.burger{display:none;width:44px;height:44px;place-items:center;position:relative}
+.burger span{
+  display:block;width:24px;height:1px;background:currentColor;
+  transition:transform .45s var(--ease),opacity .3s;
+}
+.burger span+span{margin-top:6px}
+body.menu-open .burger span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:890;background:var(--forest);color:var(--paper);
+  display:flex;flex-direction:column;justify-content:center;gap:.4rem;
+  padding:var(--gut);
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .8s var(--ease-2);
+}
+body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
+.mobile-menu a{
+  font-family:var(--display);font-size:clamp(1.9rem,8vw,3rem);
+  font-weight:300;line-height:1.35;letter-spacing:-.02em;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s;
+}
+body.menu-open .mobile-menu a{opacity:1;transform:none}
+.mobile-menu a:hover{color:var(--gold-2)}
+.mobile-menu__foot{
+  margin-top:2.5rem;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.16em;color:rgba(250,247,240,.45);line-height:2.2;
+}
+
+/* ══════════════════════════════════════════════════════════
+   06 · PAGE HERO (short)
+   ══════════════════════════════════════════════════════════ */
+.page-hero{
+  position:relative;min-height:clamp(560px,82svh,860px);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding-block:clamp(8rem,18vh,11rem) clamp(2.6rem,6vh,4rem);
+  overflow:hidden;isolation:isolate;background:var(--ink);
+}
+.page-hero__bg{
+  position:absolute;inset:0;z-index:-3;
+  background-image:url('https://i.pinimg.com/736x/01/4d/46/014d4665e227c019c85cfc28de37ca8d.jpg');
+  background-size:cover;background-position:50% 40%;
+  transform:scale(1.05);
+}
+.page-hero__veil{
+  position:absolute;inset:0;z-index:-2;
+  background:
+    linear-gradient(to top,rgba(10,19,16,.92) 0%,rgba(10,19,16,.55) 40%,rgba(10,19,16,.16) 72%,rgba(10,19,16,.42) 100%),
+    radial-gradient(120% 90% at 50% 100%,transparent 40%,rgba(10,19,16,.45) 100%);
+}
+.page-hero__inner{display:grid;gap:clamp(1.5rem,3.2vw,2.4rem);color:var(--paper)}
+.page-hero__eyebrow{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold-2);
+  display:inline-flex;align-items:center;gap:.9rem;
+}
+.page-hero__eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
+.page-hero__title{color:var(--paper);max-width:16ch}
+.page-hero__title em{color:var(--gold-2)}
+
+.line{display:block;overflow:hidden;padding-bottom:.055em}
+.line>span{
+  display:block;transform:translateY(112%);
+  transition:transform 1.15s var(--ease);
+  transition-delay:calc(var(--d,0s) + .18s);
+}
+body.is-ready .line>span{transform:translateY(0)}
+
+.page-hero__foot{
+  display:flex;flex-wrap:wrap;align-items:flex-end;
+  justify-content:space-between;gap:2rem;
+  margin-top:clamp(.8rem,2vw,1.6rem);
+  opacity:0;transform:translateY(24px);
+  transition:opacity 1s var(--ease) .7s,transform 1s var(--ease) .7s;
+}
+body.is-ready .page-hero__foot{opacity:1;transform:none}
+.page-hero__lede{
+  max-width:46ch;color:rgba(250,247,240,.82);
+  font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.8;
+}
+.page-hero__actions{display:flex;flex-wrap:wrap;gap:.85rem}
+
+.page-hero__bar{
+  display:flex;align-items:center;justify-content:space-between;gap:1.5rem;
+  flex-wrap:wrap;
+  margin-top:clamp(2rem,5vh,3.2rem);padding-top:1.2rem;
+  border-top:1px solid rgba(250,247,240,.18);
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(250,247,240,.6);
+  opacity:0;transition:opacity 1s var(--ease) 1s;
+}
+body.is-ready .page-hero__bar{opacity:1}
+.page-hero__bar a{color:rgba(250,247,240,.85);transition:color .35s var(--ease)}
+.page-hero__bar a:hover{color:var(--gold-2)}
+
+/* ══════════════════════════════════════════════════════════
+   07 · MARQUEE
+   ══════════════════════════════════════════════════════════ */
+.marquee{
+  background:var(--forest);color:var(--bone);
+  padding-block:1.1rem;overflow:hidden;border-block:1px solid rgba(250,247,240,.1);
+}
+.marquee__track{display:flex;gap:3rem;width:max-content;animation:marquee 42s linear infinite}
+.marquee:hover .marquee__track{animation-play-state:paused}
+.marquee span{
+  font-family:var(--display);font-size:1.05rem;font-style:italic;
+  letter-spacing:.02em;white-space:nowrap;opacity:.72;
+  display:inline-flex;align-items:center;gap:3rem;
+}
+.marquee span::after{content:"✦";font-style:normal;font-size:.65rem;color:var(--gold);opacity:.9}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ══════════════════════════════════════════════════════════
+   08 · SUB NAV (sticky chips)
+   ══════════════════════════════════════════════════════════ */
+.subnav{
+  position:sticky;top:74px;z-index:870;
+  background:rgba(250,247,240,.93);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+}
+.subnav__track{
+  display:flex;gap:.55rem;overflow-x:auto;
+  padding-block:.85rem;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.subnav__track::-webkit-scrollbar{display:none}
+.subnav a{
+  flex-shrink:0;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;padding:.55rem 1rem;
+  border:1px solid var(--line);color:rgba(18,48,42,.7);
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease);
+  white-space:nowrap;
+}
+.subnav a:hover,
+.subnav a.is-active{background:var(--forest);border-color:var(--forest);color:var(--paper)}
+@media (max-width:640px){ .subnav{top:64px} }
+
+/* ══════════════════════════════════════════════════════════
+   09 · INTRO STRIP
+   ══════════════════════════════════════════════════════════ */
+.intro{padding-block:clamp(3.5rem,7vw,6rem) clamp(2rem,4vw,3rem);background:var(--paper)}
+.intro__grid{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);
+  gap:clamp(2rem,5vw,5rem);align-items:start;
+}
+.intro__lede{
+  font-family:var(--display);font-size:clamp(1.3rem,2.5vw,2rem);
+  line-height:1.4;font-weight:300;color:var(--forest);
+  max-width:36ch;letter-spacing:-.015em;
+}
+.intro__lede em{color:var(--moss)}
+.intro__body{display:grid;gap:1.4rem}
+.intro__body p{max-width:62ch;color:rgba(18,48,42,.7)}
+
+/* ══════════════════════════════════════════════════════════
+   10 · EXPERIENCE ROWS
+   ══════════════════════════════════════════════════════════ */
+.xp-list{background:var(--paper)}
+.xp{
+  padding-block:clamp(3rem,6.5vw,5.5rem);
+  border-top:1px solid var(--line);
+  position:relative;
+}
+.xp:nth-child(odd){background:var(--paper)}
+.xp:nth-child(even){background:var(--bone);border-top-color:rgba(18,48,42,.1)}
+.xp__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(1.8rem,5vw,4.5rem);align-items:center;
+}
+.xp-list>.xp:nth-child(even) .xp__media{order:2}
+
+.xp__media{
+  position:relative;aspect-ratio:4/3;overflow:hidden;
+  background:var(--forest-2);
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 1.25s var(--ease-2);
+}
+.xp.in .xp__media{clip-path:inset(0 0 0 0)}
+.xp__media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.12);
+  transition:transform 1.5s var(--ease);
+}
+.xp.in .xp__media img{transform:scale(1)}
+.xp__media:hover img{transform:scale(1.05)!important}
+.xp__tag{
+  position:absolute;left:0;bottom:0;z-index:2;
+  background:var(--forest);color:var(--gold-2);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;
+  text-transform:uppercase;padding:.6rem 1rem;
+}
+
+.xp__body{display:grid;gap:1.15rem;align-content:center}
+.xp__num{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.28em;
+  color:var(--gold);text-transform:uppercase;
+  display:flex;align-items:center;gap:.9rem;
+}
+.xp__num::after{content:"";height:1px;flex:1;background:var(--line);max-width:70px}
+.xp__body h2{font-size:clamp(1.7rem,3.4vw,2.8rem);max-width:16ch;line-height:1.06}
+.xp__body h2 em{color:var(--moss)}
+.xp__lede{
+  font-family:var(--display);font-style:italic;
+  font-size:clamp(1rem,1.5vw,1.22rem);line-height:1.55;
+  color:rgba(18,48,42,.78);max-width:42ch;
+}
+.xp__body p{color:rgba(18,48,42,.68);max-width:50ch;font-size:.97rem}
+
+.ticks{display:grid;gap:.5rem;margin-block:.2rem}
+.ticks li{
+  position:relative;padding-left:1.5rem;
+  font-size:.9rem;color:rgba(18,48,42,.72);
+}
+.ticks li::before{
+  content:"";position:absolute;left:0;top:.78em;
+  width:9px;height:1px;background:var(--gold);
+}
+.ticks--tight{grid-template-columns:1fr 1fr;column-gap:1.4rem}
+
+.xp__meta{
+  display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;
+  padding-top:1.1rem;border-top:1px solid var(--line);
+  margin-top:.2rem;
+}
+.xp__meta div{display:grid;gap:.2rem}
+.xp__meta dt{
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(18,48,42,.45);
+}
+.xp__meta dd{
+  font-family:var(--display);font-size:1.02rem;
+  color:var(--forest);letter-spacing:-.01em;
+}
+
+/* ══════════════════════════════════════════════════════════
+   11 · PARALLAX BAND
+   ══════════════════════════════════════════════════════════ */
+.band{
+  position:relative;min-height:clamp(380px,62vh,620px);
+  display:grid;place-items:center;text-align:center;
+  background-image:url('https://i.pinimg.com/1200x/b0/3b/b0/b03bb09217c84d1e1186245ee41de612.jpg');
+  background-size:cover;background-position:center;
+  background-attachment:scroll;
+  padding:clamp(4rem,10vw,7rem) 0;
+  isolation:isolate;overflow:hidden;
+}
+@media (min-width:900px){.band{background-attachment:fixed}}
+.band::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(to top,rgba(10,19,16,.88),rgba(10,19,16,.5));
+}
+.band__inner{max-width:900px;display:grid;gap:1.6rem;justify-items:center}
+.band__quote{
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(1.6rem,3.6vw,3rem);line-height:1.24;
+  letter-spacing:-.02em;color:var(--paper);text-wrap:balance;
+}
+.band__sub{
+  max-width:52ch;color:rgba(250,247,240,.72);
+  font-size:clamp(.95rem,1.05vw,1.05rem);
+}
+
+/* ══════════════════════════════════════════════════════════
+   12 · SEASONAL CALENDAR
+   ══════════════════════════════════════════════════════════ */
+.cal-sec{padding-block:clamp(4.5rem,10vw,8rem);background:var(--bone)}
+.cal{border-top:1px solid var(--line)}
+.cal__row{
+  display:grid;grid-template-columns:auto 1fr auto auto;
+  align-items:center;gap:clamp(1rem,3vw,2.5rem);
+  padding-block:clamp(1.1rem,2.4vw,1.6rem);
+  border-bottom:1px solid var(--line);
+  position:relative;isolation:isolate;
+  transition:padding-inline .5s var(--ease),color .4s var(--ease);
+}
+.cal__row::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:var(--forest);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .5s var(--ease-2);
+}
+.cal__row:hover{padding-inline:clamp(.6rem,1.6vw,1.4rem);color:var(--paper)}
+.cal__row:hover::before{transform:scaleY(1)}
+.cal__m{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);white-space:nowrap;
+}
+.cal__n{
+  font-family:var(--display);font-size:clamp(1.1rem,2.2vw,1.65rem);
+  font-weight:300;letter-spacing:-.015em;line-height:1.2;
+}
+.cal__t{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;opacity:.55;white-space:nowrap;
+}
+.cal__a{
+  width:34px;height:34px;border:1px solid currentColor;border-radius:50%;
+  display:grid;place-items:center;font-size:.65rem;opacity:.4;
+  transition:opacity .4s var(--ease),transform .4s var(--ease);
+}
+.cal__row:hover .cal__a{opacity:1;transform:rotate(-45deg)}
+.cal__note{
+  margin-top:1.6rem;font-family:var(--mono);font-size:.62rem;
+  letter-spacing:.16em;text-transform:uppercase;color:rgba(18,48,42,.45);
+}
+
+/* ══════════════════════════════════════════════════════════
+   13 · ADD-ONS
+   ══════════════════════════════════════════════════════════ */
+.addons{padding-block:clamp(4.5rem,10vw,8rem);background:var(--forest);color:var(--paper)}
+.addons .sec-head p{color:rgba(250,247,240,.6)}
+.addons h2{color:var(--paper)}
+.addons h2 em{color:var(--gold-2)}
+.add__grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line-d);
+}
+.add{
+  padding:clamp(1.4rem,2.6vw,2.1rem) clamp(1rem,2vw,1.6rem);
+  border-bottom:1px solid var(--line-d);
+  border-right:1px solid var(--line-d);
+  transition:background .5s var(--ease);
+}
+.add:hover{background:rgba(250,247,240,.045)}
+.add:nth-child(4n){border-right:none}
+.add i{font-size:1.05rem;color:var(--gold);display:block;margin-bottom:1.1rem}
+.add h4{
+  font-family:var(--mono);font-size:.66rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--paper);margin-bottom:.5rem;
+}
+.add p{font-size:.84rem;color:rgba(250,247,240,.48);line-height:1.65}
+
+/* ══════════════════════════════════════════════════════════
+   14 · PROCESS STEPS
+   ══════════════════════════════════════════════════════════ */
+.steps{padding-block:clamp(4.5rem,10vw,8rem);background:var(--paper)}
+.steps__grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(1.4rem,3vw,2.4rem);
+  counter-reset:step;
+}
+.step{
+  position:relative;padding-top:1.6rem;
+  border-top:1px solid var(--line);
+  display:grid;gap:.7rem;align-content:start;
+}
+.step::before{
+  counter-increment:step;
+  content:"0" counter(step);
+  position:absolute;top:-.55rem;left:0;
+  background:var(--paper);padding-right:.8rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;
+  color:var(--gold);
+}
+.step h3{font-size:1.22rem;font-weight:400}
+.step p{font-size:.9rem;color:rgba(18,48,42,.66)}
+
+/* ══════════════════════════════════════════════════════════
+   15 · CTA / CONTACT
+   ══════════════════════════════════════════════════════════ */
+.cta{padding-block:clamp(4.5rem,10vw,8rem);background:var(--bone)}
+.cta__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,6vw,6rem);align-items:start;
+}
+.cta__copy{display:grid;gap:1.4rem;align-content:start}
+.cta__copy h2{font-size:clamp(2.2rem,5vw,4.2rem);max-width:13ch}
+.cta__copy p{max-width:44ch;color:rgba(18,48,42,.7)}
+.cta__contact{display:grid;gap:.8rem;margin-top:.6rem}
+.cta__contact a{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+  color:rgba(18,48,42,.78);
+  transition:color .35s var(--ease),gap .35s var(--ease);
+}
+.cta__contact a:hover{color:var(--forest);gap:1.3rem}
+.cta__contact i{color:var(--gold);width:16px;font-size:.82rem}
+
+.form{display:grid;gap:1.2rem}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:grid;gap:.5rem}
+.field label{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(18,48,42,.5);
+}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:.95rem;font-weight:300;color:var(--forest);
+  background:transparent;border:none;border-bottom:1px solid var(--line);
+  padding:.75rem 0;outline:none;border-radius:0;
+  transition:border-color .4s var(--ease);
+  width:100%;
+}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(18,48,42,.32)}
+
+.form__actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:.6rem}
+.btn--wa{border-color:#25D366;color:#128C7E;background:transparent}
+.btn--wa::before{background:#25D366}
+.btn--wa:hover{color:#fff;border-color:#25D366}
+.btn--gm{border-color:#EA4335;color:#EA4335;background:transparent}
+.btn--gm::before{background:#EA4335}
+.btn--gm:hover{color:#fff;border-color:#EA4335}
+
+.form__note{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  color:rgba(18,48,42,.42);line-height:1.9;
+}
+.form__success{
+  display:none;padding:1.1rem 1.3rem;border:1px solid var(--moss);
+  background:rgba(124,144,112,.1);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
+  color:var(--forest);
+}
+.form__success.is-on{display:block}
+
+/* ══════════════════════════════════════════════════════════
+   16 · FOOTER
+   ══════════════════════════════════════════════════════════ */
+.footer{background:var(--ink);color:rgba(250,247,240,.6);padding-block:clamp(3.5rem,7vw,6rem) 2rem}
+.footer__grid{
+  display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;
+  gap:clamp(2rem,4vw,3.5rem);margin-bottom:clamp(2.5rem,5vw,4rem);
+}
+.footer__brand h3{color:var(--paper);font-size:1.75rem;margin-bottom:1rem;font-weight:300}
+.footer__brand p{font-size:.92rem;max-width:34ch;color:rgba(250,247,240,.45);margin-bottom:1.6rem}
+.footer__contact{display:grid;gap:.6rem}
+.footer__contact span{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.88rem;color:rgba(250,247,240,.55);
+}
+.footer__contact i{color:var(--gold);width:16px;font-size:.8rem}
+.footer h4{
+  font-family:var(--mono);font-size:.62rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-2);margin-bottom:1.2rem;
+}
+.footer__links a{
+  display:block;font-size:.88rem;color:rgba(250,247,240,.5);
+  margin-bottom:.65rem;
+  transition:color .35s var(--ease),transform .35s var(--ease);
+}
+.footer__links a:hover{color:var(--paper);transform:translateX(4px)}
+.footer__links i{color:var(--gold);margin-right:.6rem;font-size:.78rem;width:14px}
+.footer__bottom{
+  border-top:1px solid rgba(250,247,240,.09);padding-top:1.6rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:rgba(250,247,240,.32);text-transform:uppercase;
+}
+.footer__bottom a:hover{color:var(--gold-2)}
+
+/* ══════════════════════════════════════════════════════════
+   17 · REVEAL ANIMATIONS
+   ══════════════════════════════════════════════════════════ */
+[data-reveal]{
+  opacity:0;transform:translateY(34px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease);
+  transition-delay:var(--delay,0s);
+}
+[data-reveal].in{opacity:1;transform:none}
+
+[data-reveal="clip"]{
+  opacity:1;transform:none;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 1.2s var(--ease-2);
+  transition-delay:var(--delay,0s);
+}
+[data-reveal="clip"].in{clip-path:inset(0 0 0 0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+  [data-reveal],[data-reveal="clip"]{opacity:1;transform:none;clip-path:none}
+  .line>span{transform:none}
+  .page-hero__foot,.page-hero__bar{opacity:1;transform:none}
+  .xp__media{clip-path:none}
+  .xp__media img{transform:none}
+}
+
+/* ══════════════════════════════════════════════════════════
+   18 · RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+@media (max-width:1180px){
+  .add__grid{grid-template-columns:repeat(3,1fr)}
+  .add:nth-child(4n){border-right:1px solid var(--line-d)}
+  .add:nth-child(3n){border-right:none}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:980px){
+  .nav__links{display:none}
+  .burger{display:grid}
+
+  .intro__grid{grid-template-columns:1fr;gap:1.6rem}
+
+  .xp__grid,
+  .xp-list>.xp:nth-child(even) .xp__grid{grid-template-columns:1fr;gap:1.6rem}
+  .xp__media,
+  .xp-list>.xp:nth-child(even) .xp__media{order:0}
+  .xp__body h2{max-width:none}
+
+  .steps__grid{grid-template-columns:1fr 1fr;gap:2rem}
+  .cta__grid{grid-template-columns:1fr;gap:2.5rem}
+  .add__grid{grid-template-columns:repeat(2,1fr)}
+  .add:nth-child(3n){border-right:1px solid var(--line-d)}
+  .add:nth-child(2n){border-right:none}
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:640px){
+  .page-hero__foot{flex-direction:column;align-items:flex-start}
+  .page-hero__actions{width:100%}
+  .page-hero__actions .btn{flex:1 1 auto}
+
+  .ticks--tight{grid-template-columns:1fr}
+  .form__row{grid-template-columns:1fr}
+  .steps__grid{grid-template-columns:1fr}
+
+  .cal__row{grid-template-columns:auto 1fr auto;gap:.9rem}
+  .cal__m{font-size:.55rem;letter-spacing:.14em}
+  .cal__a{width:30px;height:30px}
+
+  .add__grid{grid-template-columns:1fr}
+  .add{border-right:none!important}
+
+  .footer__grid{grid-template-columns:1fr;gap:2.2rem}
+  .footer__bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__brand">Marura Gardens</div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__count" id="loaderCount">00</div>
+  </div>
+</div>
+
+<a href="#main" style="position:absolute;left:-9999px;top:0;background:var(--forest);color:var(--paper);padding:1rem 1.5rem;z-index:10000" onfocus="this.style.left='1rem';this.style.top='1rem'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<!-- ═══════════ NAV ═══════════ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="logo" aria-label="Marura Gardens home">
+      <img class="logo__mark"
+           src="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg"
+           alt="" width="48" height="48" decoding="async" />
+      <span>Marura Gardens</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="experiences.html" class="is-active">Experiences</a>
+      <a href="index.html#weddings">Weddings</a>
+      <a href="index.html#stay">Stay</a>
+      <a href="index.html#events">Events</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#facilities">Facilities</a>
+    </nav>
+
+    <a href="#enquire" class="nav__cta" id="navCta">Plan a Visit</a>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════ MOBILE MENU ═══════════ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="experiences.html">Experiences</a>
+  <a href="index.html#weddings">Weddings</a>
+  <a href="index.html#stay">Stay</a>
+  <a href="index.html#events">Events</a>
+  <a href="index.html#gallery">Gallery</a>
+  <a href="index.html#facilities">Facilities</a>
+  <a href="#enquire">Plan a Visit</a>
+  <div class="mobile-menu__foot">
+    North Rift · Kenya<br>
+    Maruragardens@gmail.com<br>
+    +254720281227
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<section class="page-hero" id="top">
+  <div class="page-hero__bg" aria-hidden="true"></div>
+  <div class="page-hero__veil" aria-hidden="true"></div>
+
+  <div class="wrap page-hero__inner">
+    <p class="page-hero__eyebrow">02 — Curated Experiences</p>
+
+    <h1 class="page-hero__title">
+      <span class="line"><span style="--d:.05s">Days shaped</span></span>
+      <span class="line"><span style="--d:.14s">by the</span></span>
+      <span class="line"><span style="--d:.23s"><em>landscape.</em></span></span>
+    </h1>
+
+    <div class="page-hero__foot">
+      <p class="page-hero__lede">
+        Eight ways to spend your time at Marura Gardens — from garden ceremonies
+        and safari glamping to classic car Sundays and bonfire cinema nights.
+      </p>
+      <div class="page-hero__actions">
+        <a href="#enquire" class="btn btn--light"><span>Plan your day <i class="fas fa-arrow-right"></i></span></a>
+        <a href="#venue" class="btn btn--gold"><span>Browse experiences</span></a>
+      </div>
+    </div>
+
+    <div class="page-hero__bar">
+      <span>Four acres · North Rift · Year-round</span>
+      <a href="#venue">Start exploring ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Venue</span><span>Glamping</span><span>Classic Cars</span>
+    <span>Ceremonies</span><span>Retreats</span><span>Cinema</span>
+    <span>Picnics</span><span>Holiday Camps</span>
+    <span>Venue</span><span>Glamping</span><span>Classic Cars</span>
+    <span>Ceremonies</span><span>Retreats</span><span>Cinema</span>
+    <span>Picnics</span><span>Holiday Camps</span>
+  </div>
+</div>
+
+<!-- ═══════════ SUB NAV ═══════════ -->
+<div class="subnav" id="subnav">
+  <div class="wrap">
+    <nav class="subnav__track" aria-label="Experiences quick links">
+      <a href="#venue">01 · Venue</a>
+      <a href="#glamping">02 · Glamping</a>
+      <a href="#cars">03 · Classic Cars</a>
+      <a href="#ceremonies">04 · Ceremonies</a>
+      <a href="#retreats">05 · Retreats</a>
+      <a href="#cinema">06 · Cinema</a>
+      <a href="#picnics">07 · Picnics</a>
+      <a href="#camps">08 · Holiday Camps</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#enquire">Enquire</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<section class="intro">
+  <div class="wrap intro__grid">
+    <div><span class="eyebrow" data-reveal><i>02</i> The Programme</span></div>
+    <div class="intro__body">
+      <p class="intro__lede" data-reveal>
+        Nothing here is staged. Every experience is built around what the
+        gardens already do best — <em>space, quiet and light.</em>
+      </p>
+      <p data-reveal style="--delay:.12s">
+        We host one gathering at a time. That single rule is why a wedding on
+        the upper lawn never meets a corporate retreat by the clubhouse, and
+        why a family camping weekend still feels like the only thing happening
+        for miles. Choose an experience below, or let us combine several into
+        a single stay.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIENCE ROWS ═══════════ -->
+<div class="xp-list">
+
+  <!-- 01 -->
+  <article class="xp" id="venue">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/84/b8/90/84b89097f3519bfacade149b7705a726.jpg"
+             alt="Garden events venue with landscaped lawns at Marura Gardens" loading="lazy" />
+        <figcaption class="xp__tag">Events Venue</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">01 — Venue</span>
+        <h2>Premium <em>events venue</em></h2>
+        <p class="xp__lede">Where the gardens do the decorating.</p>
+        <p>
+          A landscaped lawn for the ceremony, a clubhouse for the reception and
+          a horizon that never crowds the frame. Our grounds are laid out so
+          each part of your day has its own setting — no reshuffling, no
+          overlaps, no rush.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Weddings &amp; receptions</li>
+          <li>Corporate conferences</li>
+          <li>Product launches</li>
+          <li>Graduations &amp; birthdays</li>
+          <li>Team building days</li>
+          <li>Family reunions</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>Capacity</dt><dd>Up to 300 guests</dd></div>
+          <div><dt>Indoor</dt><dd>Clubhouse · 120 seated</dd></div>
+          <div><dt>Season</dt><dd>Year-round</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Enquire about the venue <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 02 -->
+  <article class="xp" id="glamping">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/62/43/8c/62438c548dee7e4e32def443ac490760.jpg"
+             alt="Safari glamping tent with private deck" loading="lazy" />
+        <figcaption class="xp__tag">Stay</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">02 — Stay</span>
+        <h2>Luxury camping <em>&amp; cabins</em></h2>
+        <p class="xp__lede">Sleep where the night is actually quiet.</p>
+        <p>
+          Canvas safari suites with proper beds and linen, timber cabins tucked
+          among the trees, and open lawns for families who prefer their own
+          tent. Mornings come with birdsong and a kettle; evenings come with a
+          fire.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>8–15 wooden cabins</li>
+          <li>Safari glamping tents</li>
+          <li>Family camping lawns</li>
+          <li>Bonfire packages</li>
+          <li>Guided nature walks</li>
+          <li>Bicycle hire</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>Units</dt><dd>15 cabins &amp; tents</dd></div>
+          <div><dt>Sleeps</dt><dd>2–4 per unit</dd></div>
+          <div><dt>Includes</dt><dd>Breakfast · En-suite</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Reserve a cabin or tent <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 03 -->
+  <article class="xp" id="cars">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/b7/55/2b/b7552bce1d7d865d53091155e6233eaf.jpg"
+             alt="Classic car exhibition on the lawn" loading="lazy" />
+        <figcaption class="xp__tag">Monthly Gathering</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">03 — Gathering</span>
+        <h2>Classic car <em>&amp; vintage Sundays</em></h2>
+        <p class="xp__lede">Chrome, coffee and an open lawn.</p>
+        <p>
+          On the first Sunday of every month, collectors roll in from across
+          the North Rift. The cars park on the lower lawn, the food market
+          opens at ten, and a live band takes the shade by noon. Entry is open
+          to the public.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Best Restored Vehicle award</li>
+          <li>Live music &amp; food market</li>
+          <li>Photography sessions</li>
+          <li>Vendor &amp; sponsor stalls</li>
+          <li>Family-friendly grounds</li>
+          <li>Free parking</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>When</dt><dd>First Sunday monthly</dd></div>
+          <div><dt>Gates</dt><dd>09:00 – 17:00</dd></div>
+          <div><dt>Entry</dt><dd>Ticketed at gate</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Register a vehicle <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 04 -->
+  <article class="xp" id="ceremonies">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/1200x/a8/7c/bf/a87cbf8735fd824632d7ca73cf779121.jpg"
+             alt="Family gathering and engagement ceremony in the gardens" loading="lazy" />
+        <figcaption class="xp__tag">Tradition</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">04 — Tradition</span>
+        <h2>Family meetings <em>&amp; engagement ceremonies</em></h2>
+        <p class="xp__lede">Tradition, held in green.</p>
+        <p>
+          Koitos, engagements and family sit-downs need room, shade and
+          privacy — and a photographer who is not in the way. We set aside a
+          quiet corner of the estate for ceremonies, with space for the elders,
+          the catering and the pictures.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Family meetings</li>
+          <li>Engagement ceremonies</li>
+          <li>Koito celebrations</li>
+          <li>Traditional photography</li>
+          <li>Catering by arrangement</li>
+          <li>Secluded ceremony lawn</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>Capacity</dt><dd>30 – 150 guests</dd></div>
+          <div><dt>Setting</dt><dd>Private garden corner</dd></div>
+          <div><dt>Season</dt><dd>Year-round</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Discuss your ceremony <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05 -->
+  <article class="xp" id="retreats">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/72/2a/79/722a790f52418206e53278c155e872a4.jpg"
+             alt="Corporate retreat setup on the garden lawns" loading="lazy" />
+        <figcaption class="xp__tag">Corporate</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">05 — Corporate</span>
+        <h2>Retreats <em>&amp; team building</em></h2>
+        <p class="xp__lede">Get the team out of the boardroom.</p>
+        <p>
+          A morning of strategy in the clubhouse, an afternoon on the lawn with
+          a rope course and a treasure hunt, then dinner under the trees. We
+          handle the setup; you handle the agenda. Power, Wi-Fi and projection
+          are all on site.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Conference space &amp; projector</li>
+          <li>Team-building circuits</li>
+          <li>Archery &amp; lawn games</li>
+          <li>Full-day catering</li>
+          <li>Breakout garden pods</li>
+          <li>Overnight cabin option</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>Group size</dt><dd>15 – 120 people</dd></div>
+          <div><dt>Formats</dt><dd>Half-day · Full-day · Overnight</dd></div>
+          <div><dt>Includes</dt><dd>Power · Wi-Fi · AV</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Request a retreat proposal <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 06 -->
+  <article class="xp" id="cinema">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/bf/f0/3c/bff03c67590adf641620f6b41ff2ddd5.jpg"
+             alt="Outdoor cinema and bonfire night setup" loading="lazy" />
+        <figcaption class="xp__tag">Evening</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">06 — Evening</span>
+        <h2>Outdoor cinema <em>&amp; bonfire nights</em></h2>
+        <p class="xp__lede">Screens, sparks and a sky full of stars.</p>
+        <p>
+          A big screen on the lawn, blankets and beanbags, a fire pit and
+          something warm in a mug. Runs on selected weekends and can be booked
+          privately for birthdays, schools and guest groups staying overnight.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Large outdoor screen</li>
+          <li>Blankets &amp; beanbags</li>
+          <li>Bonfire &amp; marshmallows</li>
+          <li>Popcorn &amp; hot drinks</li>
+          <li>Private screenings</li>
+          <li>Stargazing sessions</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>When</dt><dd>Selected weekends</dd></div>
+          <div><dt>Start</dt><dd>After sunset</dd></div>
+          <div><dt>Private</dt><dd>Bookable for groups</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Book a screening <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 07 -->
+  <article class="xp" id="picnics">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/5b/d1/99/5bd1990a6cbb50bcacb192a2c9b9966a.jpg"
+             alt="Garden picnic and photoshoot on the lawn" loading="lazy" />
+        <figcaption class="xp__tag">Day Pass</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">07 — Day Pass</span>
+        <h2>Garden picnics <em>&amp; photoshoots</em></h2>
+        <p class="xp__lede">Golden hour, all yours.</p>
+        <p>
+          Come for the afternoon with a basket and a blanket, or book the
+          gardens for a portrait, family or brand shoot. Our light is best in
+          the last two hours before sunset, and the lawns stay open for it.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Picnic lawn access</li>
+          <li>Shaded seating areas</li>
+          <li>Photoshoot permits</li>
+          <li>Drone coverage available</li>
+          <li>Changing &amp; prep room</li>
+          <li>Refreshments on site</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>Hours</dt><dd>08:00 – 18:00</dd></div>
+          <div><dt>Best light</dt><dd>16:00 – 18:00</dd></div>
+          <div><dt>Permits</dt><dd>Shoots by booking</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Book a day pass <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+  <!-- 08 -->
+  <article class="xp" id="camps">
+    <div class="wrap xp__grid">
+      <figure class="xp__media">
+        <img src="https://i.pinimg.com/736x/40/0a/00/400a006e0ec3bac9b2e390e290d16256.jpg"
+             alt="Family camping grounds during school holidays" loading="lazy" />
+        <figcaption class="xp__tag">School Holidays</figcaption>
+      </figure>
+      <div class="xp__body">
+        <span class="xp__num">08 — Holidays</span>
+        <h2>School holiday <em>camps</em></h2>
+        <p class="xp__lede">Let the children run.</p>
+        <p>
+          During the April, August and December breaks we open the grounds to
+          families — supervised nature trails, lawn games, bicycle hire and
+          camping under supervision. Parents get the shade and the kettle.
+        </p>
+        <ul class="ticks ticks--tight">
+          <li>Supervised nature trails</li>
+          <li>Lawn games &amp; bicycle hire</li>
+          <li>Family tent pitches</li>
+          <li>BBQ &amp; fire-pit stations</li>
+          <li>Outdoor cinema evenings</li>
+          <li>Day-visit option</li>
+        </ul>
+        <dl class="xp__meta">
+          <div><dt>Runs</dt><dd>Apr · Aug · Dec</dd></div>
+          <div><dt>Ages</dt><dd>Families with children</dd></div>
+          <div><dt>Format</dt><dd>Day visit or overnight</dd></div>
+        </dl>
+        <a href="#enquire" class="link-arrow">Check holiday dates <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- ═══════════ PARALLAX BAND ═══════════ -->
+<section class="band">
+  <div class="wrap band__inner">
+    <p class="band__quote" data-reveal>“A place where the landscape itself becomes part of the memory.”</p>
+    <p class="band__sub" data-reveal style="--delay:.12s">
+      Four acres of landscaped gardens and a peaceful natural environment —
+      perfect for photography, relaxation and celebration.
+    </p>
+    <a href="#calendar" class="btn btn--light" data-reveal style="--delay:.22s"><span>See what's on <i class="fas fa-arrow-right"></i></span></a>
+  </div>
+</section>
+
+<!-- ═══════════ SEASONAL CALENDAR ═══════════ -->
+<section class="cal-sec" id="calendar">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>03</i> Through the Year</span>
+      <h2>A calendar shaped <em>by the seasons.</em></h2>
+      <p>What's coming up across the estate. Signature events are open to the public; everything else is bookable privately.</p>
+    </header>
+
+    <div class="cal" data-reveal>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">February</span>
+        <span class="cal__n">Valentine's Garden Dinner</span>
+        <span class="cal__t">One evening</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">March – April</span>
+        <span class="cal__n">Easter Camping Weekend</span>
+        <span class="cal__t">Four days</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">May</span>
+        <span class="cal__n">Corporate Open Day</span>
+        <span class="cal__t">One day</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">June – July</span>
+        <span class="cal__n">Garden Wedding Season</span>
+        <span class="cal__t">By booking</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">August</span>
+        <span class="cal__n">Classic Car Sunday — Peak Meet</span>
+        <span class="cal__t">First Sunday</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">September</span>
+        <span class="cal__n">Family &amp; Engagement Gatherings</span>
+        <span class="cal__t">By booking</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">October</span>
+        <span class="cal__n">Marura Garden Festival</span>
+        <span class="cal__t">Two days</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">November</span>
+        <span class="cal__n">Vintage &amp; Collector's Meet</span>
+        <span class="cal__t">One day</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="cal__row" href="#enquire">
+        <span class="cal__m">December</span>
+        <span class="cal__n">Christmas Family Carnival</span>
+        <span class="cal__t">Three days</span>
+        <span class="cal__a"><i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+
+    <p class="cal__note" data-reveal>Classic Car Sunday runs on the first Sunday of every month.</p>
+  </div>
+</section>
+
+<!-- ═══════════ ADD-ONS ═══════════ -->
+<section class="addons" id="addons">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow eyebrow--light"><i>04</i> Add to Any Experience</span>
+      <h2>Everything else <em>you might need.</em></h2>
+      <p>Bolt any of these onto an existing booking — priced separately, arranged by our team.</p>
+    </header>
+
+    <div class="add__grid" data-reveal>
+      <div class="add"><i class="fas fa-utensils"></i><h4>Catering &amp; Bar</h4><p>Set menus, buffets and a licensed bar service.</p></div>
+      <div class="add"><i class="fas fa-seedling"></i><h4>Décor &amp; Florals</h4><p>Garden styling, table settings and seasonal flowers.</p></div>
+      <div class="add"><i class="fas fa-volume-high"></i><h4>Sound &amp; Lighting</h4><p>PA, microphones and evening festoon lighting.</p></div>
+      <div class="add"><i class="fas fa-camera-retro"></i><h4>Photography</h4><p>Recommended photographers and drone coverage.</p></div>
+      <div class="add"><i class="fas fa-bullseye"></i><h4>Archery &amp; Games</h4><p>Lawn games, archery and team-building circuits.</p></div>
+      <div class="add"><i class="fas fa-bicycle"></i><h4>Bicycle Hire</h4><p>Estate bikes for trails and garden exploring.</p></div>
+      <div class="add"><i class="fas fa-van-shuttle"></i><h4>Transfers</h4><p>Shuttle pickups from Eldoret and the North Rift.</p></div>
+      <div class="add"><i class="fas fa-fire"></i><h4>Bonfire Packages</h4><p>Fire pits, seating, marshmallows and warm drinks.</p></div>
+      <div class="add"><i class="fas fa-child-reaching"></i><h4>Kids' Corner</h4><p>Supervised play, crafts and lawn activities.</p></div>
+      <div class="add"><i class="fas fa-wifi"></i><h4>Power &amp; Wi-Fi</h4><p>Generator backup and estate-wide connectivity.</p></div>
+      <div class="add"><i class="fas fa-shield-halved"></i><h4>Security</h4><p>Gated access, night guards and parking marshals.</p></div>
+      <div class="add"><i class="fas fa-bed"></i><h4>Overnight Stay</h4><p>Add cabins or glamping tents to any day booking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROCESS ═══════════ -->
+<section class="steps">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>05</i> How It Works</span>
+      <h2>Four steps from enquiry <em>to arrival.</em></h2>
+    </header>
+
+    <div class="steps__grid">
+      <div class="step" data-reveal style="--delay:.05s">
+        <h3>Enquire</h3>
+        <p>Send us your date, occasion and rough numbers using the form below or WhatsApp.</p>
+      </div>
+      <div class="step" data-reveal style="--delay:.12s">
+        <h3>Walk the grounds</h3>
+        <p>Visit the estate, see the lawns and clubhouse, and pick your spot.</p>
+      </div>
+      <div class="step" data-reveal style="--delay:.19s">
+        <h3>Tailor the day</h3>
+        <p>We build the proposal — layout, add-ons, catering and timings.</p>
+      </div>
+      <div class="step" data-reveal style="--delay:.26s">
+        <h3>Arrive &amp; exhale</h3>
+        <p>We set up, you arrive. Our team stays on site throughout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA / ENQUIRY ═══════════ -->
+<section class="cta" id="enquire">
+  <div class="wrap cta__grid">
+    <div class="cta__copy" data-reveal>
+      <span class="eyebrow"><i>06</i> Plan Your Visit</span>
+      <h2>Let's make it <em>unforgettable.</em></h2>
+      <p>Tell us which experience interests you and our team will come back within one working day with availability and a tailored proposal.</p>
+      <div class="cta__contact">
+        <a href="tel:+254720281227"><i class="fas fa-phone-alt"></i>+254 720 281 227</a>
+        <a href="mailto:Maruragardens@gmail.com"><i class="fas fa-envelope"></i>Maruragardens@gmail.com</a>
+        <a href="index.html"><i class="fas fa-map-marker-alt"></i>North Rift, Kenya</a>
+      </div>
+    </div>
+
+    <form class="form" id="enquiryForm" data-reveal style="--delay:.1s" novalidate>
+      <div class="form__row">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+254 7XX XXX XXX" autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input id="date" name="date" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="type">Experience</label>
+        <select id="type" name="type">
+          <option>Premium events venue</option>
+          <option>Luxury camping &amp; cabins</option>
+          <option>Classic car &amp; vintage Sunday</option>
+          <option>Family meeting / engagement</option>
+          <option>Corporate retreat</option>
+          <option>Outdoor cinema &amp; bonfire</option>
+          <option>Garden picnic / photoshoot</option>
+          <option>School holiday camp</option>
+          <option>Something else</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Tell us more</label>
+        <textarea id="message" name="message" placeholder="Guest numbers, vision, anything we should know…"></textarea>
+      </div>
+
+      <div class="form__actions">
+        <button type="button" class="btn btn--wa" id="waBtn">
+          <span>
+            <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+            Send via WhatsApp
+          </span>
+        </button>
+        <button type="button" class="btn btn--gm" id="gmBtn">
+          <span>
+            <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+            Send via Gmail
+          </span>
+        </button>
+      </div>
+
+      <p class="form__note">Choose WhatsApp or Gmail to send your enquiry. We reply within one working day.</p>
+      <div class="form__success" id="formSuccess">Thank you — your enquiry has been prepared. Please complete sending via your chosen app.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="logo__mark" style="margin-bottom:1.2rem"
+             src="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg"
+             alt="" width="48" height="48" loading="lazy" />
+        <h3>Marura Gardens</h3>
+        <p>The North Rift's premier outdoor lifestyle and events destination. Four acres of landscaped gardens, premium events, glamping and unforgettable outdoor moments.</p>
+        <div class="footer__contact">
+          <span><i class="fas fa-map-marker-alt"></i>North Rift, Kenya</span>
+          <span><i class="fas fa-phone-alt"></i>+254720281227</span>
+          <span><i class="fas fa-envelope"></i>Maruragardens@gmail.com</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Experiences</h4>
+        <div class="footer__links">
+          <a href="#venue">Events venue</a>
+          <a href="#glamping">Glamping &amp; cabins</a>
+          <a href="#cars">Classic car Sundays</a>
+          <a href="#ceremonies">Ceremonies</a>
+          <a href="#retreats">Corporate retreats</a>
+          <a href="#cinema">Cinema nights</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <div class="footer__links">
+          <a href="index.html#manifesto">The estate</a>
+          <a href="index.html#weddings">Weddings</a>
+          <a href="index.html#stay">Stay</a>
+          <a href="index.html#gallery">Gallery</a>
+          <a href="index.html#facilities">Facilities</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <div class="footer__links">
+          <a href="#"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+          <a href="#"><i class="fab fa-instagram"></i>Instagram</a>
+          <a href="#"><i class="fab fa-facebook"></i>Facebook</a>
+          <a href="#"><i class="fab fa-tripadvisor"></i>TripAdvisor</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Marura Gardens · Built by favourcomp experts</span>
+      <span>Designed for the extraordinary.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ═══════════════════════════════════════════
+     01 · LOADER
+     ═══════════════════════════════════════════ */
+  (function loader() {
+    const el    = $('#loader');
+    const bar   = $('#loaderBar');
+    const count = $('#loaderCount');
+    if (!el) return;
+
+    let progress = 0;
+    let finished = false;
+
+    const tick = setInterval(() => {
+      progress = Math.min(100, progress + Math.random() * 14 + 4);
+      paint();
+      if (progress >= 100) { clearInterval(tick); done(); }
+    }, 110);
+
+    function paint() {
+      count.textContent = String(Math.floor(progress)).padStart(2, '0');
+      bar.style.transform = 'scaleX(' + progress / 100 + ')';
+    }
+
+    function done() {
+      if (finished) return;
+      finished = true;
+      progress = 100; paint();
+      setTimeout(() => {
+        el.classList.add('is-done');
+        document.body.classList.add('is-ready');
+        setTimeout(() => el.remove(), 1200);
+      }, 300);
+    }
+
+    window.addEventListener('load', () => setTimeout(done, 500));
+    setTimeout(() => { clearInterval(tick); done(); }, 4000);
+  })();
+
+  /* ═══════════════════════════════════════════
+     02 · NAV · SCROLL STATE · PROGRESS
+     ═══════════════════════════════════════════ */
+  (function nav() {
+    const nav      = $('#nav');
+    const progress = $('#progress');
+    let raf = false;
+
+    function update() {
+      const y = window.scrollY;
+      nav.classList.toggle('is-scrolled', y > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      raf = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!raf) { raf = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    update();
+  })();
+
+  /* ═══════════════════════════════════════════
+     03 · MOBILE MENU
+     ═══════════════════════════════════════════ */
+  (function menu() {
+    const burger = $('#burger');
+    const panel  = $('#mobileMenu');
+    if (!burger || !panel) return;
+
+    const links = $$('a', panel);
+    links.forEach((a, i) => { a.style.transitionDelay = (0.12 + i * 0.05) + 's'; });
+
+    function setOpen(open) {
+      document.body.classList.toggle('menu-open', open);
+      document.body.classList.toggle('is-locked', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.setAttribute('aria-hidden', String(!open));
+    }
+
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+    links.forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && document.body.classList.contains('menu-open')) setOpen(false);
+    });
+  })();
+
+  /* ═══════════════════════════════════════════
+     04 · SCROLL REVEALS
+     ═══════════════════════════════════════════ */
+  (function reveals() {
+    const items = $$('[data-reveal]');
+    const rows  = $$('.xp');
+
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      items.forEach(el => el.classList.add('in'));
+      rows.forEach(el => el.classList.add('in'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io.observe(el));
+
+    const rowIO = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.16 });
+    rows.forEach(el => rowIO.observe(el));
+  })();
+
+  /* ═══════════════════════════════════════════
+     05 · SUB NAV — ACTIVE CHIP
+     ═══════════════════════════════════════════ */
+  (function subnav() {
+    const links = $$('#subnav a[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+
+    const map = new Map();
+    links.forEach(a => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) map.set(target, a);
+    });
+    if (!map.size) return;
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const link = map.get(entry.target);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(l => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+          link.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+        }
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+
+    map.forEach((_, section) => io.observe(section));
+  })();
+
+  /* ═══════════════════════════════════════════
+     06 · PARALLAX LAYERS
+     ═══════════════════════════════════════════ */
+  (function parallax() {
+    const layers = $$('[data-parallax]');
+    if (!layers.length || reduceMotion) return;
+
+    let ticking = false;
+
+    function update() {
+      const vh = window.innerHeight;
+      layers.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
+        const speed = parseFloat(el.dataset.parallax) || 0.08;
+        const offset = (rect.top + rect.height / 2 - vh / 2) * -speed;
+        el.style.setProperty('--py', offset.toFixed(1) + 'px');
+      });
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    update();
+  })();
+
+  /* ═══════════════════════════════════════════
+     07 · CUSTOM CURSOR
+     ═══════════════════════════════════════════ */
+  (function cursor() {
+    const el = $('#cursor');
+    if (!el || !finePointer || reduceMotion) return;
+
+    let x = 0, y = 0, tx = 0, ty = 0, raf = null;
+
+    window.addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      el.classList.add('is-on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+
+    function loop() {
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : null;
+    }
+
+    $$('[data-cursor]').forEach(node => {
+      node.addEventListener('mouseenter', () => el.classList.add('is-grow'));
+      node.addEventListener('mouseleave', () => el.classList.remove('is-grow'));
+    });
+
+    document.addEventListener('mouseleave', () => el.classList.remove('is-on'));
+  })();
+
+  /* ═══════════════════════════════════════════
+     08 · ENQUIRY FORM — WhatsApp / Gmail
+     ═══════════════════════════════════════════ */
+  (function form() {
+    const el = $('#enquiryForm');
+    if (!el) return;
+
+    const success    = $('#formSuccess');
+    const nameField  = $('#name');
+    const emailField = $('#email');
+    const phoneField = $('#phone');
+    const dateField  = $('#date');
+    const typeField  = $('#type');
+    const msgField   = $('#message');
+    const waBtn      = $('#waBtn');
+    const gmBtn      = $('#gmBtn');
+
+    const WHATSAPP_NUMBER = '254720281227';
+    const GMAIL_ADDRESS   = 'Maruragardens@gmail.com';
+
+    function buildMessage() {
+      let msg = 'New Experience Enquiry — Marura Gardens\n\n';
+      msg += '*Name:* ' + nameField.value.trim() + '\n';
+      msg += '*Email:* ' + emailField.value.trim() + '\n';
+      if (phoneField.value.trim()) msg += '*Phone:* ' + phoneField.value.trim() + '\n';
+      if (dateField.value) msg += '*Preferred Date:* ' + dateField.value + '\n';
+      msg += '*Experience:* ' + typeField.value + '\n';
+      if (msgField.value.trim()) msg += '*Details:* ' + msgField.value.trim();
+      return msg;
+    }
+
+    function validate() {
+      let valid = true;
+
+      [nameField, emailField].forEach(field => {
+        if (!field.value.trim()) {
+          field.style.borderBottomColor = '#b4553f';
+          valid = false;
+        } else {
+          field.style.borderBottomColor = '';
+        }
+      });
+
+      if (emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
+        emailField.style.borderBottomColor = '#b4553f';
+        valid = false;
+      }
+
+      const phone = phoneField.value.trim();
+      if (phone && !/^\+?[\d\s().-]{7,20}$/.test(phone)) {
+        phoneField.style.borderBottomColor = '#b4553f';
+        valid = false;
+      } else {
+        phoneField.style.borderBottomColor = '';
+      }
+
+      return valid;
+    }
+
+    function showSuccess(text) {
+      success.textContent = text;
+      success.classList.add('is-on');
+      setTimeout(() => success.classList.remove('is-on'), 8000);
+    }
+
+    waBtn.addEventListener('click', () => {
+      if (!validate()) return;
+      const url = 'https://wa.me/' + WHATSAPP_NUMBER +
+                  '?text=' + encodeURIComponent(buildMessage());
+      window.open(url, '_blank');
+      showSuccess('WhatsApp opened — send your message to complete the enquiry.');
+    });
+
+    gmBtn.addEventListener('click', () => {
+      if (!validate()) return;
+      const subject = 'Marura Gardens Enquiry — ' + (typeField.value || 'General');
+      const body = buildMessage();
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1' +
+                  '&to=' + encodeURIComponent(GMAIL_ADDRESS) +
+                  '&su=' + encodeURIComponent(subject) +
+                  '&body=' + encodeURIComponent(body);
+      window.open(url, '_blank');
+      showSuccess('Gmail opened — send your email to complete the enquiry.');
+    });
+  })();
+
+  /* ═══════════════════════════════════════════
+     09 · SMOOTH ANCHORS
+     ═══════════════════════════════════════════ */
+  (function anchors() {
+    if (reduceMotion) return;
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#' || id.length < 2) return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
