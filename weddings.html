@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Weddings &amp; Celebrations — Marura Gardens</title>
+<meta name="description" content="Outdoor weddings and milestone celebrations at Marura Gardens — four acres of landscaped gardens, a clubhouse, and an unforgettable North Rift backdrop for your most important day." />
+<meta name="theme-color" content="#12302a" />
+<meta property="og:title" content="Weddings &amp; Celebrations — Marura Gardens" />
+<meta property="og:description" content="Garden weddings, engagements, baby showers and milestone celebrations in Kenya's North Rift." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   00 · DESIGN TOKENS
+   ══════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0a1310;
+  --forest:#12302a;
+  --forest-2:#1b4238;
+  --moss:#7c9070;
+  --bone:#f2ede2;
+  --paper:#faf7f0;
+  --gold:#c0a87a;
+  --gold-2:#e3d6ba;
+
+  --line:rgba(18,48,42,.16);
+  --line-d:rgba(250,247,240,.16);
+
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-2:cubic-bezier(.77,0,.18,1);
+  --gut:clamp(1.25rem,4vw,4.5rem);
+  --max:1480px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   01 · RESET & BASE
+   ══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--forest);
+  font-size:clamp(.95rem,.32vw + .87rem,1.05rem);
+  line-height:1.75;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+body.is-locked{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--forest);color:var(--paper)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+section[id]{scroll-margin-top:90px}
+
+/* ══════════════════════════════════════════════════════════
+   02 · TYPOGRAPHY SYSTEM
+   ══════════════════════════════════════════════════════════ */
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:300;
+  line-height:1.02;
+  letter-spacing:-.025em;
+  color:var(--forest);
+  text-wrap:balance;
+}
+h1{font-size:clamp(2.6rem,8.2vw,7.4rem);line-height:.94;letter-spacing:-.035em}
+h2{font-size:clamp(2.1rem,5vw,4.2rem)}
+h3{font-size:clamp(1.35rem,2.3vw,2rem);font-weight:400;line-height:1.12}
+h4{font-size:1rem;font-weight:500;font-family:var(--sans)}
+em{font-style:italic;color:var(--moss)}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.wrap--narrow{max-width:1120px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-family:var(--mono);font-size:.66rem;font-weight:400;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:var(--moss);line-height:1;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.55;flex-shrink:0}
+.eyebrow i{font-style:normal;color:var(--gold);letter-spacing:.12em}
+.eyebrow--light{color:var(--gold-2)}
+.eyebrow--light i{color:var(--gold)}
+
+.sec-head{max-width:60ch;margin-bottom:clamp(2.5rem,5vw,4.5rem);display:grid;gap:1.3rem}
+.sec-head h2{margin-top:.2rem}
+.sec-head p{max-width:50ch;color:rgba(18,48,42,.68);font-size:1.02rem}
+
+/* ══════════════════════════════════════════════════════════
+   03 · BUTTONS & LINKS
+   ══════════════════════════════════════════════════════════ */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  gap:.8rem;padding:1.1rem 2.1rem;
+  font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;line-height:1;
+  border:1px solid currentColor;overflow:hidden;isolation:isolate;
+  transition:color .5s var(--ease),border-color .5s var(--ease);
+  white-space:nowrap;
+}
+.btn>span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.7rem}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  transform:translateY(101%);
+  transition:transform .62s var(--ease-2);
+}
+.btn:hover::before{transform:translateY(0)}
+.btn i{font-size:.72em;transition:transform .45s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn svg{width:1.05em;height:1.05em;flex-shrink:0;fill:currentColor;display:block}
+
+.btn--light{color:var(--paper);border-color:rgba(250,247,240,.45)}
+.btn--light::before{background:var(--paper)}
+.btn--light:hover{color:var(--forest);border-color:var(--paper)}
+
+.btn--dark{color:var(--forest);border-color:var(--forest)}
+.btn--dark::before{background:var(--forest)}
+.btn--dark:hover{color:var(--paper);border-color:var(--forest)}
+
+.btn--gold{color:var(--gold-2);border-color:rgba(192,168,122,.5)}
+.btn--gold::before{background:var(--gold)}
+.btn--gold:hover{color:var(--ink);border-color:var(--gold)}
+
+/* ══════════════════════════════════════════════════════════
+   04 · CURSOR / LOADER / PROGRESS
+   ══════════════════════════════════════════════════════════ */
+.cursor{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
+.cursor__dot{
+  position:absolute;translate:-50% -50%;
+  width:8px;height:8px;border-radius:50%;
+  background:#fff;mix-blend-mode:difference;
+  transition:width .4s var(--ease),height .4s var(--ease);
+}
+.cursor.is-on{opacity:1}
+.cursor.is-grow .cursor__dot{width:64px;height:64px}
+
+.loader{
+  position:fixed;inset:0;z-index:9999;background:var(--forest);
+  display:grid;place-items:center;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path 1.05s var(--ease-2);
+}
+.loader.is-done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.loader__inner{width:min(300px,68vw);text-align:center}
+.loader__brand{font-family:var(--display);font-size:1.55rem;letter-spacing:.06em;color:var(--gold-2)}
+.loader__bar{height:1px;background:rgba(250,247,240,.14);margin:1.7rem 0 1rem;overflow:hidden}
+.loader__bar i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+.loader__count{font-family:var(--mono);font-size:.66rem;letter-spacing:.28em;color:rgba(250,247,240,.45)}
+
+.progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:950;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .1s linear;
+}
+
+/* ══════════════════════════════════════════════════════════
+   05 · NAVIGATION
+   ══════════════════════════════════════════════════════════ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:900;
+  padding-block:1.6rem;color:var(--paper);
+  transition:padding .55s var(--ease),background .55s var(--ease),
+             color .55s var(--ease),box-shadow .55s var(--ease);
+}
+.nav.is-scrolled{
+  padding-block:.8rem;
+  background:rgba(250,247,240,.86);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  backdrop-filter:blur(20px) saturate(1.5);
+  color:var(--forest);
+  box-shadow:0 1px 0 rgba(18,48,42,.09);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+
+.logo{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-family:var(--display);
+  font-size:clamp(1.02rem,2.5vw,1.45rem);
+  letter-spacing:-.01em;font-weight:400;
+  min-width:0;
+}
+.logo__mark{
+  width:clamp(38px,4.6vw,48px);
+  height:clamp(38px,4.6vw,48px);
+  flex-shrink:0;
+  object-fit:cover;
+  object-position:center;
+  border-radius:12px;
+  background:var(--forest);
+  border:1px solid rgba(192,168,122,.5);
+  box-shadow:0 8px 20px -12px rgba(10,19,16,.75);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease);
+}
+.logo:hover .logo__mark{
+  transform:scale(1.06) rotate(-6deg);
+  box-shadow:0 12px 26px -12px rgba(10,19,16,.85);
+}
+@media (max-width:400px){
+  .logo span{font-size:.95rem}
+}
+
+.nav__links{display:flex;align-items:center;gap:2.1rem}
+.nav__links a{
+  position:relative;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.19em;text-transform:uppercase;opacity:.82;
+  transition:opacity .4s var(--ease);
+}
+.nav__links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;
+  background:var(--gold);transition:width .45s var(--ease);
+}
+.nav__links a:hover{opacity:1}
+.nav__links a:hover::after,
+.nav__links a.is-active::after{width:100%}
+.nav__links a.is-active{opacity:1}
+
+.nav__cta{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;padding:.8rem 1.5rem;border:1px solid currentColor;
+  transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease);
+}
+.nav__cta:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+.burger{display:none;width:44px;height:44px;place-items:center;position:relative}
+.burger span{
+  display:block;width:24px;height:1px;background:currentColor;
+  transition:transform .45s var(--ease),opacity .3s;
+}
+.burger span+span{margin-top:6px}
+body.menu-open .burger span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:890;background:var(--forest);color:var(--paper);
+  display:flex;flex-direction:column;justify-content:center;gap:.4rem;
+  padding:var(--gut);
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .8s var(--ease-2);
+}
+body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
+.mobile-menu a{
+  font-family:var(--display);font-size:clamp(1.9rem,8vw,3rem);
+  font-weight:300;line-height:1.35;letter-spacing:-.02em;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s;
+}
+body.menu-open .mobile-menu a{opacity:1;transform:none}
+.mobile-menu a:hover{color:var(--gold-2)}
+.mobile-menu__foot{
+  margin-top:2.5rem;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.16em;color:rgba(250,247,240,.45);line-height:2.2;
+}
+
+/* ══════════════════════════════════════════════════════════
+   06 · PAGE HERO — text on top, one big image below
+   ══════════════════════════════════════════════════════════ */
+.page-hero{
+  position:relative;
+  padding-block:clamp(8.5rem,17vh,11rem) clamp(3rem,6vw,5rem);
+  background:var(--forest);color:var(--paper);overflow:hidden;isolation:isolate;
+}
+.page-hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(90% 70% at 90% 5%,rgba(192,168,122,.16) 0%,transparent 55%),
+    radial-gradient(60% 50% at 0% 100%,rgba(124,144,112,.12) 0%,transparent 55%);
+}
+.page-hero__watermark{
+  position:absolute;left:-3%;bottom:-8%;z-index:-1;
+  font-family:var(--display);font-weight:400;font-style:italic;
+  font-size:clamp(8rem,30vw,26rem);line-height:.78;letter-spacing:-.04em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(227,214,186,.07);
+  user-select:none;pointer-events:none;white-space:nowrap;
+}
+
+.page-hero__inner{
+  display:grid;gap:clamp(2.4rem,5vw,3.6rem);
+}
+.page-hero__top{display:grid;gap:clamp(1.2rem,2.4vw,1.9rem);max-width:880px}
+.page-hero__title{
+  color:var(--paper);max-width:14ch;
+  font-size:clamp(2.6rem,7vw,6rem);
+}
+.page-hero__title em{color:var(--gold-2)}
+.page-hero__lede{
+  max-width:52ch;color:rgba(250,247,240,.78);
+  font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.8;
+}
+
+/* breadcrumb */
+.crumbs{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(250,247,240,.5);
+  margin-bottom:.2rem;
+}
+.crumbs a{transition:color .3s var(--ease)}
+.crumbs a:hover{color:var(--gold-2)}
+.crumbs span[aria-current]{color:var(--gold-2)}
+
+/* single wide hero image with lots of margin */
+.page-hero__image{
+  position:relative;
+  aspect-ratio:21/9;
+  overflow:hidden;
+  background:var(--forest-2);
+  box-shadow:0 60px 100px -60px rgba(0,0,0,.7);
+}
+.page-hero__image img{
+  width:100%;height:100%;object-fit:cover;object-position:center 55%;
+  transform:scale(1.04);
+  transition:transform 2s var(--ease);
+}
+.page-hero__image:hover img{transform:scale(1.09)}
+.page-hero__caption{
+  position:absolute;left:clamp(1.2rem,2.6vw,2.4rem);bottom:clamp(1.2rem,2.6vw,2.4rem);
+  display:flex;align-items:center;gap:.9rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(250,247,240,.9);
+}
+.page-hero__caption::before{
+  content:"";width:32px;height:1px;background:rgba(192,168,122,.85);
+}
+
+/* ══════════════════════════════════════════════════════════
+   07 · INTRO STATEMENT (compact, no side rail)
+   ══════════════════════════════════════════════════════════ */
+.intro{padding-block:clamp(5rem,11vw,9rem);background:var(--paper)}
+.intro__inner{
+  max-width:920px;margin-inline:auto;
+  display:grid;gap:clamp(1.6rem,3vw,2.4rem);text-align:center;
+}
+.intro .eyebrow{justify-self:center}
+.intro__lede{
+  font-family:var(--display);font-size:clamp(1.4rem,2.8vw,2.3rem);
+  line-height:1.36;font-weight:300;color:var(--forest);letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.intro__lede em{color:var(--moss)}
+.intro p{max-width:60ch;margin-inline:auto;color:rgba(18,48,42,.7)}
+
+/* ══════════════════════════════════════════════════════════
+   08 · FULL-BLEED OVERTURE IMAGE
+   ══════════════════════════════════════════════════════════ */
+.overture{
+  position:relative;
+  aspect-ratio:21/9;
+  overflow:hidden;background:var(--ink);
+}
+.overture img{
+  width:100%;height:100%;object-fit:cover;object-position:center 40%;
+  transform:scale(1.03);
+  transition:transform 2.2s var(--ease);
+}
+.overture:hover img{transform:scale(1.07)}
+.overture__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,19,16,.7) 0%,rgba(10,19,16,.15) 45%,transparent 75%);
+  pointer-events:none;
+}
+.overture__quote{
+  position:absolute;left:clamp(1.5rem,5vw,5rem);right:clamp(1.5rem,5vw,5rem);
+  bottom:clamp(1.5rem,4vw,3.4rem);
+  max-width:820px;
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(1.2rem,2.6vw,2.1rem);line-height:1.3;
+  letter-spacing:-.015em;color:var(--paper);
+  text-wrap:balance;
+}
+
+/* ══════════════════════════════════════════════════════════
+   09 · WEDDING DETAILS (one image, alternating)
+   ══════════════════════════════════════════════════════════ */
+.details{
+  padding-block:clamp(5rem,12vw,10rem);
+  background:var(--bone);position:relative;
+}
+.details__stack{display:grid;gap:clamp(5rem,13vw,11rem)}
+
+.detail{
+  display:grid;grid-template-columns:1.05fr .95fr;
+  gap:clamp(2.4rem,6vw,6rem);align-items:center;
+}
+.detail:nth-child(even){grid-template-columns:.95fr 1.05fr}
+.detail:nth-child(even) .detail__copy{order:2}
+.detail:nth-child(even) .detail__media{order:1}
+
+.detail__copy{display:grid;gap:clamp(1.1rem,2vw,1.6rem);align-content:center;max-width:46ch}
+.detail__num{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--gold);
+  display:inline-flex;align-items:center;gap:.8rem;
+}
+.detail__num::after{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
+.detail__title{max-width:20ch}
+.detail__title em{color:var(--moss)}
+.detail__lede{
+  color:rgba(18,48,42,.72);font-size:1.02rem;max-width:48ch;
+}
+.detail__ticks{display:grid;gap:.55rem;margin-top:.2rem}
+.detail__ticks li{
+  position:relative;padding-left:1.5rem;
+  font-size:.92rem;color:rgba(18,48,42,.78);
+}
+.detail__ticks li::before{
+  content:"";position:absolute;left:0;top:.78em;
+  width:9px;height:1px;background:var(--gold);
+}
+.detail__cta{margin-top:.6rem}
+
+/* single, tall image per detail — no crowding */
+.detail__media{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;background:var(--paper);
+  box-shadow:0 60px 100px -60px rgba(10,19,16,.55);
+}
+.detail__media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.03);
+  transition:transform 1.8s var(--ease);
+}
+.detail__media:hover img{transform:scale(1.07)}
+.detail__media::after{
+  content:"";position:absolute;inset:0;
+  border:1px solid rgba(192,168,122,.28);
+  margin:1rem;pointer-events:none;
+}
+
+/* ══════════════════════════════════════════════════════════
+   10 · CEREMONY vs RECEPTION (two equal, wide)
+   ══════════════════════════════════════════════════════════ */
+.duo{
+  padding-block:clamp(5rem,11vw,9rem);
+  background:var(--paper);
+}
+.duo__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2rem,4.5vw,4rem);align-items:start;
+}
+.duo__card{display:grid;gap:clamp(1.2rem,2.2vw,1.7rem)}
+.duo__media{
+  position:relative;aspect-ratio:4/5;
+  overflow:hidden;background:var(--bone);
+}
+.duo__media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.03);
+  transition:transform 1.8s var(--ease);
+}
+.duo__media:hover img{transform:scale(1.07)}
+.duo__num{
+  position:absolute;top:clamp(1rem,2vw,1.6rem);left:clamp(1rem,2vw,1.6rem);
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;
+  text-transform:uppercase;color:rgba(250,247,240,.95);
+  background:rgba(10,19,16,.55);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:.5rem .8rem;border:1px solid rgba(250,247,240,.2);
+}
+.duo__body{display:grid;gap:.9rem}
+.duo__body h3{max-width:22ch}
+.duo__body p{color:rgba(18,48,42,.72);font-size:.98rem;max-width:44ch}
+
+/* ══════════════════════════════════════════════════════════
+   11 · QUOTES / REVIEWS
+   ══════════════════════════════════════════════════════════ */
+.quotes{
+  background:var(--forest);color:var(--paper);
+  padding-block:clamp(5rem,11vw,9rem);position:relative;overflow:hidden;
+}
+.quotes .sec-head p{color:rgba(250,247,240,.6)}
+.quotes h2{color:var(--paper)}
+.quotes__grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,2.6vw,2.4rem);
+  align-items:stretch;
+}
+.quote{
+  display:grid;gap:1.4rem;align-content:start;
+  padding:clamp(1.8rem,3vw,2.6rem);
+  background:rgba(250,247,240,.03);
+  border-top:1px solid rgba(192,168,122,.3);
+  transition:background .5s var(--ease),transform .5s var(--ease);
+}
+.quote:hover{background:rgba(250,247,240,.06);transform:translateY(-3px)}
+.quote__text{
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(1.05rem,1.5vw,1.25rem);line-height:1.55;
+  color:rgba(250,247,240,.92);
+}
+.quote__by{
+  display:grid;gap:.2rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.quote__by b{color:var(--gold-2);font-weight:500;letter-spacing:.14em}
+.quote__by em{
+  color:rgba(250,247,240,.42);font-style:normal;
+  text-transform:none;letter-spacing:.05em;font-size:.7rem;margin-top:.15rem;
+}
+
+/* ══════════════════════════════════════════════════════════
+   12 · MINI GALLERY (few, spaced)
+   ══════════════════════════════════════════════════════════ */
+.mini-gallery{
+  padding-block:clamp(5rem,11vw,9rem);
+  background:var(--bone);
+}
+.mini-gallery__grid{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  grid-auto-rows:clamp(160px,18vw,240px);
+  gap:clamp(1rem,2vw,1.6rem);
+}
+.mini-gallery figure{
+  overflow:hidden;background:var(--paper);position:relative;
+}
+.mini-gallery figure img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 1.4s var(--ease);
+}
+.mini-gallery figure:hover img{transform:scale(1.06)}
+/* six images, deliberately spaced with negative space */
+.mini-gallery figure:nth-child(1){grid-column:1/4;grid-row:1/3}
+.mini-gallery figure:nth-child(2){grid-column:4/6;grid-row:1/2}
+.mini-gallery figure:nth-child(3){grid-column:6/7;grid-row:1/2}
+.mini-gallery figure:nth-child(4){grid-column:4/5;grid-row:2/3}
+.mini-gallery figure:nth-child(5){grid-column:5/7;grid-row:2/3}
+.mini-gallery figure:nth-child(6){grid-column:1/3;grid-row:3/4}
+.mini-gallery__cta{
+  grid-column:3/7;grid-row:3/4;
+  display:grid;place-content:center;gap:1.2rem;
+  padding:clamp(1.5rem,3vw,2.4rem);
+  text-align:center;justify-items:center;
+}
+.mini-gallery__cta p{
+  font-family:var(--display);font-size:clamp(1.1rem,2vw,1.6rem);
+  line-height:1.3;color:var(--forest);max-width:32ch;letter-spacing:-.015em;
+}
+
+/* ══════════════════════════════════════════════════════════
+   13 · CTA / CONTACT
+   ══════════════════════════════════════════════════════════ */
+.cta{padding-block:clamp(4.5rem,10vw,8rem);background:var(--paper)}
+.cta__grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2.5rem,6vw,6rem);align-items:start;
+}
+.cta__copy{display:grid;gap:1.4rem;align-content:start}
+.cta__copy h2{font-size:clamp(2.2rem,5vw,4.2rem);max-width:13ch}
+.cta__copy p{max-width:44ch;color:rgba(18,48,42,.7)}
+.cta__contact{display:grid;gap:.8rem;margin-top:.6rem}
+.cta__contact a{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+  color:rgba(18,48,42,.78);
+  transition:color .35s var(--ease),gap .35s var(--ease);
+}
+.cta__contact a:hover{color:var(--forest);gap:1.3rem}
+.cta__contact i{color:var(--gold);width:16px;font-size:.82rem}
+
+.form{display:grid;gap:1.2rem}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.field{display:grid;gap:.5rem}
+.field label{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(18,48,42,.5);
+}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:.95rem;font-weight:300;color:var(--forest);
+  background:transparent;border:none;border-bottom:1px solid var(--line);
+  padding:.75rem 0;outline:none;border-radius:0;
+  transition:border-color .4s var(--ease);
+  width:100%;
+}
+.field textarea{resize:vertical;min-height:88px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(18,48,42,.32)}
+.form__note{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  color:rgba(18,48,42,.42);line-height:1.9;
+}
+.form__success{
+  display:none;padding:1.1rem 1.3rem;border:1px solid var(--moss);
+  background:rgba(124,144,112,.1);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
+  color:var(--forest);
+}
+.form__success.is-on{display:block}
+
+.form__actions{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:.6rem;
+}
+.btn--wa{border-color:#25D366;color:#128C7E;background:transparent}
+.btn--wa::before{background:#25D366}
+.btn--wa:hover{color:#fff;border-color:#25D366}
+.btn--gm{border-color:#EA4335;color:#EA4335;background:transparent}
+.btn--gm::before{background:#EA4335}
+.btn--gm:hover{color:#fff;border-color:#EA4335}
+
+/* ══════════════════════════════════════════════════════════
+   14 · FOOTER
+   ══════════════════════════════════════════════════════════ */
+.footer{background:var(--ink);color:rgba(250,247,240,.6);padding-block:clamp(3.5rem,7vw,6rem) 2rem}
+.footer__grid{
+  display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;
+  gap:clamp(2rem,4vw,3.5rem);margin-bottom:clamp(2.5rem,5vw,4rem);
+}
+.footer__brand h3{color:var(--paper);font-size:1.75rem;margin-bottom:1rem;font-weight:300}
+.footer__brand p{font-size:.92rem;max-width:34ch;color:rgba(250,247,240,.45);margin-bottom:1.6rem}
+.footer__contact{display:grid;gap:.6rem}
+.footer__contact span{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.88rem;color:rgba(250,247,240,.55);
+}
+.footer__contact i{color:var(--gold);width:16px;font-size:.8rem}
+.footer h4{
+  font-family:var(--mono);font-size:.62rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-2);margin-bottom:1.2rem;
+}
+.footer__links a{
+  display:block;font-size:.88rem;color:rgba(250,247,240,.5);
+  margin-bottom:.65rem;
+  transition:color .35s var(--ease),transform .35s var(--ease);
+}
+.footer__links a:hover{color:var(--paper);transform:translateX(4px)}
+.footer__links i{color:var(--gold);margin-right:.6rem;font-size:.78rem;width:14px}
+.footer__bottom{
+  border-top:1px solid rgba(250,247,240,.09);padding-top:1.6rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:rgba(250,247,240,.32);text-transform:uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════
+   15 · REVEAL ANIMATIONS
+   ══════════════════════════════════════════════════════════ */
+[data-reveal]{
+  opacity:0;transform:translateY(34px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease);
+  transition-delay:var(--delay,0s);
+}
+[data-reveal].in{opacity:1;transform:none}
+
+[data-reveal="clip"]{
+  opacity:1;transform:none;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 1.2s var(--ease-2);
+  transition-delay:var(--delay,0s);
+}
+[data-reveal="clip"].in{clip-path:inset(0 0 0 0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+  [data-reveal],[data-reveal="clip"]{opacity:1;transform:none;clip-path:none}
+}
+
+/* ══════════════════════════════════════════════════════════
+   16 · RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+@media (max-width:1180px){
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:980px){
+  .nav__links{display:none}
+  .burger{display:grid}
+
+  .detail,
+  .detail:nth-child(even){grid-template-columns:1fr;gap:2rem}
+  .detail:nth-child(even) .detail__copy{order:1}
+  .detail:nth-child(even) .detail__media{order:2}
+  .detail__copy{max-width:none}
+  .detail__media{aspect-ratio:4/3;max-width:640px;width:100%}
+
+  .duo__grid{grid-template-columns:1fr;gap:2.6rem}
+  .duo__media{aspect-ratio:4/3;max-width:640px}
+
+  .quotes__grid{grid-template-columns:1fr 1fr}
+  .quotes__grid .quote:last-child{grid-column:1/-1}
+
+  .mini-gallery__grid{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(140px,22vw,200px)}
+  .mini-gallery figure:nth-child(1){grid-column:1/3;grid-row:1/3}
+  .mini-gallery figure:nth-child(2){grid-column:3/5;grid-row:1/2}
+  .mini-gallery figure:nth-child(3){grid-column:3/4;grid-row:2/3}
+  .mini-gallery figure:nth-child(4){grid-column:4/5;grid-row:2/3}
+  .mini-gallery figure:nth-child(5){grid-column:1/3;grid-row:3/4}
+  .mini-gallery figure:nth-child(6){grid-column:3/5;grid-row:3/4}
+  .mini-gallery__cta{grid-column:1/5;grid-row:4/5}
+
+  .cta__grid{grid-template-columns:1fr;gap:2.5rem}
+  .footer__grid{grid-template-columns:1fr 1fr}
+
+  .page-hero__image{aspect-ratio:16/9}
+  .overture{aspect-ratio:16/9}
+}
+
+@media (max-width:640px){
+  .page-hero__image{aspect-ratio:4/3}
+  .overture{aspect-ratio:4/3}
+  .overture__quote{font-size:1.15rem}
+
+  .quotes__grid{grid-template-columns:1fr}
+  .quotes__grid .quote:last-child{grid-column:auto}
+
+  .mini-gallery__grid{
+    grid-template-columns:1fr;grid-auto-rows:auto;
+  }
+  .mini-gallery figure,
+  .mini-gallery figure:nth-child(n){
+    grid-column:1/-1;grid-row:auto;aspect-ratio:4/3;
+  }
+  .mini-gallery__cta{grid-column:1/-1;grid-row:auto;padding-block:2rem}
+
+  .form__row{grid-template-columns:1fr}
+  .footer__grid{grid-template-columns:1fr;gap:2.2rem}
+  .footer__bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__brand">Marura Gardens</div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__count" id="loaderCount">00</div>
+  </div>
+</div>
+
+<a href="#main" class="skip-link" style="position:absolute;left:-9999px;top:0;background:var(--forest);color:var(--paper);padding:1rem 1.5rem;z-index:10000" onfocus="this.style.left='1rem';this.style.top='1rem'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<!-- ═══════════ NAV ═══════════ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="logo" aria-label="Marura Gardens home">
+      <img class="logo__mark"
+           src="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg"
+           alt="" width="48" height="48" decoding="async" />
+      <span>Marura Gardens</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="experiences.html">Experiences</a>
+      <a href="weddings.html" class="is-active">Weddings</a>
+      <a href="stay.html">Stay</a>
+      <a href="events.html">Events</a>
+      <a href="gallery.html">Gallery</a>
+    </nav>
+
+    <a href="#contact" class="nav__cta" id="navCta">Plan a Visit</a>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════ MOBILE MENU ═══════════ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="experiences.html">Experiences</a>
+  <a href="weddings.html">Weddings</a>
+  <a href="stay.html">Stay</a>
+  <a href="events.html">Events</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="#contact">Plan a Visit</a>
+  <div class="mobile-menu__foot">
+    North Rift · Kenya<br>
+    hello@maruragardens.co.ke<br>
+    +254720281227
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<section class="page-hero">
+  <span class="page-hero__watermark" aria-hidden="true">Weddings</span>
+
+  <div class="wrap">
+    <div class="page-hero__inner">
+      <div class="page-hero__top">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Weddings</span>
+        </nav>
+        <span class="eyebrow eyebrow--light" data-reveal><i>01</i> Weddings &amp; Celebrations</span>
+        <h1 class="page-hero__title" data-reveal style="--delay:.08s">
+          The setting for your <em>most important</em> day.
+        </h1>
+        <p class="page-hero__lede" data-reveal style="--delay:.16s">
+          Four acres of landscaped gardens, a clubhouse for indoor functions,
+          and a quiet natural backdrop that lets every photograph and every
+          moment breathe. Marura Gardens is designed for celebrations that
+          feel as good as they look.
+        </p>
+      </div>
+
+      <figure class="page-hero__image" data-reveal="clip" style="--delay:.12s">
+        <img src="https://i.pinimg.com/736x/72/2a/79/722a790f52418206e53278c155e872a4.jpg"
+             alt="Outdoor wedding reception set on the lawn at Marura Gardens" loading="lazy" />
+        <figcaption class="page-hero__caption">Marura Gardens · North Rift, Kenya</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ INTRO ═══════════ -->
+<section class="intro">
+  <div class="wrap">
+    <div class="intro__inner">
+      <span class="eyebrow" data-reveal><i>02</i> A garden made for vows</span>
+      <p class="intro__lede" data-reveal style="--delay:.08s">
+        We keep the grounds open and the schedule unhurried — so the day
+        can <em>unfold at its own pace</em>, and the landscape can do what it
+        does best.
+      </p>
+      <p data-reveal style="--delay:.16s">
+        From a small garden ceremony for forty to a full reception for three
+        hundred, every wedding at Marura is shaped around the couple — not a
+        package. Below, the spaces, the flow, and the details most couples
+        ask about first.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FULL-BLEED OVERTURE ═══════════ -->
+<section class="overture" aria-hidden="true">
+  <img src="https://i.pinimg.com/736x/01/4d/46/014d4665e227c019c85cfc28de37ca8d.jpg"
+       alt="" loading="lazy" />
+  <div class="overture__veil"></div>
+  <p class="overture__quote">“A place where the landscape itself becomes part of the memory.”</p>
+</section>
+
+<!-- ═══════════ WEDDING DETAILS ═══════════ -->
+<section class="details">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>03</i> The spaces</span>
+      <h2>Room to gather,<br>and room to <em>breathe.</em></h2>
+      <p>Three distinct areas, each used for different parts of the day — so nothing feels rushed and nothing feels crowded.</p>
+    </header>
+
+    <div class="details__stack">
+
+      <!-- 01 · Garden ceremony -->
+      <article class="detail" data-reveal>
+        <div class="detail__copy">
+          <span class="detail__num">01 — Ceremony</span>
+          <h2 class="detail__title">The garden lawn, <em>open to the sky.</em></h2>
+          <p class="detail__lede">
+            A flat, manicured lawn with long views over the gardens — the
+            natural stage for vows. Chairs, aisle, arch and sound all set up
+            in place, with shade and photography angles planned in advance.
+          </p>
+          <ul class="detail__ticks">
+            <li>Seats 40–300 guests</li>
+            <li>Flat, level ground with natural shade</li>
+            <li>Space for a floral arch or chuppah</li>
+            <li>Backup indoor space if it rains</li>
+          </ul>
+          <div class="detail__cta">
+            <a href="#contact" class="btn btn--dark"><span>Enquire about the lawn <i class="fas fa-arrow-right"></i></span></a>
+          </div>
+        </div>
+        <figure class="detail__media">
+          <img src="https://i.pinimg.com/736x/ff/07/70/ff0770f83ee2e5c7622b56f361338e2f.jpg"
+               alt="Garden ceremony set up on the lawn" loading="lazy" />
+        </figure>
+      </article>
+
+      <!-- 02 · Clubhouse reception -->
+      <article class="detail" data-reveal>
+        <div class="detail__copy">
+          <span class="detail__num">02 — Reception</span>
+          <h2 class="detail__title">The clubhouse, <em>for dinner and dancing.</em></h2>
+          <p class="detail__lede">
+            A warm, open-plan space for the reception — long tables, a stage
+            for speeches, and a floor cleared for the first dance. Adjacent
+            to the gardens, so guests can move inside and out as the evening
+            cools.
+          </p>
+          <ul class="detail__ticks">
+            <li>Seats up to 200 for dinner</li>
+            <li>Dance floor and stage area</li>
+            <li>Kitchen access for your caterer</li>
+            <li>Indoor / outdoor flow with the gardens</li>
+          </ul>
+          <div class="detail__cta">
+            <a href="#contact" class="btn btn--dark"><span>Enquire about the clubhouse <i class="fas fa-arrow-right"></i></span></a>
+          </div>
+        </div>
+        <figure class="detail__media">
+          <img src="https://i.pinimg.com/736x/84/b8/90/84b89097f3519bfacade149b7705a726.jpg"
+               alt="Reception table setting inside the clubhouse" loading="lazy" />
+        </figure>
+      </article>
+
+      <!-- 03 · Golden hour -->
+      <article class="detail" data-reveal>
+        <div class="detail__copy">
+          <span class="detail__num">03 — Golden hour</span>
+          <h2 class="detail__title">The long light, <em>for the photographs.</em></h2>
+          <p class="detail__lede">
+            As the afternoon softens, the gardens come into their own — the
+            kind of light photographers wait for. We plan the timeline so the
+            golden hour isn't rushed, and the couple can step away for a
+            quiet ten minutes together.
+          </p>
+          <ul class="detail__ticks">
+            <li>Golden-hour timeline planning</li>
+            <li>Photography spots mapped in advance</li>
+            <li>Quiet corner for the couple</li>
+            <li>Drone-friendly open sky</li>
+          </ul>
+          <div class="detail__cta">
+            <a href="#contact" class="btn btn--dark"><span>Plan a golden-hour wedding <i class="fas fa-arrow-right"></i></span></a>
+          </div>
+        </div>
+        <figure class="detail__media">
+          <img src="https://i.pinimg.com/1200x/a8/7c/bf/a87cbf8735fd824632d7ca73cf779121.jpg"
+               alt="Golden hour ceremony in the gardens" loading="lazy" />
+        </figure>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CEREMONY vs RECEPTION ═══════════ -->
+<section class="duo">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>04</i> Two moods, one day</span>
+      <h2>The day has two halves. <em>Both should feel right.</em></h2>
+      <p>Ceremony and reception ask different things of a venue. Marura is built so both get the space they need — without the day feeling like it's shifting gears.</p>
+    </header>
+
+    <div class="duo__grid">
+      <article class="duo__card" data-reveal style="--delay:.05s">
+        <figure class="duo__media">
+          <span class="duo__num">Ceremony</span>
+          <img src="https://i.pinimg.com/736x/72/2a/79/722a790f52418206e53278c155e872a4.jpg"
+               alt="Outdoor ceremony setup" loading="lazy" />
+        </figure>
+        <div class="duo__body">
+          <h3>Open sky, quiet vows.</h3>
+          <p>
+            The garden lawn, set up for the ceremony — chairs in rows,
+            an aisle through the trees, and the natural backdrop of the
+            gardens behind the couple. Everything feels open, unhurried.
+          </p>
+        </div>
+      </article>
+
+      <article class="duo__card" data-reveal style="--delay:.12s">
+        <figure class="duo__media">
+          <span class="duo__num">Reception</span>
+          <img src="https://i.pinimg.com/736x/5b/d1/99/5bd1990a6cbb50bcacb192a2c9b9966a.jpg"
+               alt="Reception table and setting" loading="lazy" />
+        </figure>
+        <div class="duo__body">
+          <h3>Warm light, long tables.</h3>
+          <p>
+            The clubhouse, set for dinner — long tables, generous spacing,
+            a stage for speeches, and a floor for the first dance. Guests
+            move between the room and the gardens as the evening turns.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUOTES ═══════════ -->
+<section class="quotes">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow eyebrow--light"><i>05</i> In their words</span>
+      <h2>What couples remember.</h2>
+      <p>Not the napkin colour or the seating chart. The things that happened when nobody was looking.</p>
+    </header>
+
+    <div class="quotes__grid">
+      <article class="quote" data-reveal style="--delay:.05s">
+        <p class="quote__text">
+          Our ceremony started fifteen minutes late because nobody
+          wanted to leave the garden. In the end that was the best
+          decision of the day.
+        </p>
+        <div class="quote__by">
+          <b>Wanjiru &amp; Otieno</b>
+          <em>Wedding · October 2024</em>
+        </div>
+      </article>
+
+      <article class="quote" data-reveal style="--delay:.12s">
+        <p class="quote__text">
+          We planned for 180 and ended up with 240. The lawn took it
+          without feeling crowded — that's a rare thing.
+        </p>
+        <div class="quote__by">
+          <b>Faith &amp; Daniel</b>
+          <em>Wedding · June 2025</em>
+        </div>
+      </article>
+
+      <article class="quote" data-reveal style="--delay:.19s">
+        <p class="quote__text">
+          The team knew the golden hour better than we did. They built
+          a fifteen-minute gap into the timeline and it gave us our
+          best photographs.
+        </p>
+        <div class="quote__by">
+          <b>Sarah &amp; Brian</b>
+          <em>Wedding · February 2025</em>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MINI GALLERY ═══════════ -->
+<section class="mini-gallery">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>06</i> Moments from the lawn</span>
+      <h2>A few from the archive.</h2>
+      <p>Selected moments from recent celebrations at Marura Gardens.</p>
+    </header>
+
+    <div class="mini-gallery__grid" data-reveal>
+      <figure><img src="https://i.pinimg.com/736x/72/2a/79/722a790f52418206e53278c155e872a4.jpg" alt="Wedding lawn setup" loading="lazy" /></figure>
+      <figure><img src="https://i.pinimg.com/736x/01/4d/46/014d4665e227c019c85cfc28de37ca8d.jpg" alt="Ceremony detail" loading="lazy" /></figure>
+      <figure><img src="https://i.pinimg.com/736x/5b/d1/99/5bd1990a6cbb50bcacb192a2c9b9966a.jpg" alt="Guests on the lawn" loading="lazy" /></figure>
+      <figure><img src="https://i.pinimg.com/1200x/a8/7c/bf/a87cbf8735fd824632d7ca73cf779121.jpg" alt="Family gathering" loading="lazy" /></figure>
+      <figure><img src="https://i.pinimg.com/736x/ff/07/70/ff0770f83ee2e5c7622b56f361338e2f.jpg" alt="Garden aisle" loading="lazy" /></figure>
+      <div class="mini-gallery__cta">
+        <p>See more moments from the gardens.</p>
+        <a href="gallery.html" class="btn btn--dark"><span>View full gallery <i class="fas fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA / CONTACT ═══════════ -->
+<section class="cta" id="contact">
+  <div class="wrap cta__grid">
+    <div class="cta__copy" data-reveal>
+      <span class="eyebrow"><i>07</i> Plan your day</span>
+      <h2>Let's start with <em>a conversation.</em></h2>
+      <p>Tell us the date you have in mind, the number of guests, and anything you already know. We'll come back with availability, a tailored proposal, and an invitation to walk the gardens.</p>
+      <div class="cta__contact">
+        <a href="tel:+254720281227"><i class="fas fa-phone-alt"></i>+254 720 281 227</a>
+        <a href="mailto:Maruragardens@gmail.com"><i class="fas fa-envelope"></i>Maruragardens@gmail.com</a>
+        <a href="#"><i class="fas fa-map-marker-alt"></i>North Rift, Kenya</a>
+      </div>
+    </div>
+
+    <form class="form" id="enquiryForm" data-reveal style="--delay:.1s" novalidate>
+      <div class="form__row">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="form__row">
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="+254 7XX XXX XXX" autocomplete="tel" inputmode="tel" />
+        </div>
+        <div class="field">
+          <label for="date">Preferred date</label>
+          <input id="date" name="date" type="date" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="type">Celebration</label>
+        <select id="type" name="type">
+          <option>Wedding</option>
+          <option>Engagement</option>
+          <option>Baby shower</option>
+          <option>Birthday</option>
+          <option>Graduation</option>
+          <option>Church retreat</option>
+          <option>Family reunion</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Tell us more</label>
+        <textarea id="message" name="message" placeholder="Guest numbers, vision, anything we should know…"></textarea>
+      </div>
+
+      <div class="form__actions">
+        <button type="button" class="btn btn--wa" id="waBtn">
+          <span>
+            <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+            Send via WhatsApp
+          </span>
+        </button>
+        <button type="button" class="btn btn--gm" id="gmBtn">
+          <span>
+            <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+            Send via Gmail
+          </span>
+        </button>
+      </div>
+
+      <p class="form__note">Choose WhatsApp or Gmail to send your enquiry. We reply within one working day.</p>
+      <div class="form__success" id="formSuccess">Thank you — your enquiry has been prepared. Please complete sending via your chosen app.</div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="logo__mark" style="margin-bottom:1.2rem"
+             src="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg"
+             alt="" width="48" height="48" loading="lazy" />
+        <h3>Marura Gardens</h3>
+        <p>The North Rift's premier outdoor lifestyle and events destination. Four acres of landscaped gardens, premium events, glamping and unforgettable outdoor moments.</p>
+        <div class="footer__contact">
+          <span><i class="fas fa-map-marker-alt"></i>North Rift, Kenya</span>
+          <span><i class="fas fa-phone-alt"></i>+254720281227</span>
+          <span><i class="fas fa-envelope"></i>Maruragardens@gmail.com</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <div class="footer__links">
+          <a href="experiences.html">Experiences</a>
+          <a href="weddings.html">Weddings</a>
+          <a href="stay.html">Stay</a>
+          <a href="events.html">Events</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Plan</h4>
+        <div class="footer__links">
+          <a href="#contact">Book a venue</a>
+          <a href="#contact">Cabin reservation</a>
+          <a href="#contact">Car show entry</a>
+          <a href="#contact">Family gathering</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <div class="footer__links">
+          <a href="#"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+          <a href="#"><i class="fab fa-instagram"></i>Instagram</a>
+          <a href="#"><i class="fab fa-facebook"></i>Facebook</a>
+          <a href="#"><i class="fab fa-tripadvisor"></i>TripAdvisor</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Marura Gardens · Built by favourcomp experts</span>
+      <span>Designed for the extraordinary.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ── LOADER ── */
+  (function loader() {
+    const el    = $('#loader');
+    const bar   = $('#loaderBar');
+    const count = $('#loaderCount');
+    if (!el) return;
+
+    let progress = 0;
+    let finished = false;
+
+    const tick = setInterval(() => {
+      progress = Math.min(100, progress + Math.random() * 14 + 4);
+      paint();
+      if (progress >= 100) { clearInterval(tick); done(); }
+    }, 110);
+
+    function paint() {
+      count.textContent = String(Math.floor(progress)).padStart(2, '0');
+      bar.style.transform = 'scaleX(' + progress / 100 + ')';
+    }
+
+    function done() {
+      if (finished) return;
+      finished = true;
+      progress = 100; paint();
+      setTimeout(() => {
+        el.classList.add('is-done');
+        document.body.classList.add('is-ready');
+        setTimeout(() => el.remove(), 1200);
+      }, 320);
+    }
+
+    window.addEventListener('load', () => setTimeout(done, 600));
+    setTimeout(() => { clearInterval(tick); done(); }, 4200);
+  })();
+
+  /* ── NAV · SCROLL · PROGRESS ── */
+  (function nav() {
+    const nav      = $('#nav');
+    const progress = $('#progress');
+    let raf = false;
+
+    function update() {
+      const y = window.scrollY;
+      nav.classList.toggle('is-scrolled', y > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      raf = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!raf) { raf = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    update();
+  })();
+
+  /* ── MOBILE MENU ── */
+  (function menu() {
+    const burger = $('#burger');
+    const panel  = $('#mobileMenu');
+    if (!burger || !panel) return;
+
+    const links = $$('a', panel);
+    links.forEach((a, i) => { a.style.transitionDelay = (0.12 + i * 0.05) + 's'; });
+
+    function setOpen(open) {
+      document.body.classList.toggle('menu-open', open);
+      document.body.classList.toggle('is-locked', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.setAttribute('aria-hidden', String(!open));
+    }
+
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+    links.forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && document.body.classList.contains('menu-open')) setOpen(false);
+    });
+  })();
+
+  /* ── SCROLL REVEALS ── */
+  (function reveals() {
+    const items = $$('[data-reveal]');
+    if (!items.length) return;
+
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      items.forEach(el => el.classList.add('in'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    items.forEach(el => io.observe(el));
+  })();
+
+  /* ── CUSTOM CURSOR ── */
+  (function cursor() {
+    const el = $('#cursor');
+    if (!el || !finePointer || reduceMotion) return;
+
+    let x = 0, y = 0, tx = 0, ty = 0;
+    let raf = null;
+
+    window.addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      el.classList.add('is-on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+
+    function loop() {
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : null;
+    }
+
+    document.addEventListener('mouseleave', () => el.classList.remove('is-on'));
+  })();
+
+  /* ── ENQUIRY FORM — WhatsApp / Gmail ── */
+  (function form() {
+    const el = $('#enquiryForm');
+    if (!el) return;
+
+    const success    = $('#formSuccess');
+    const nameField  = $('#name');
+    const emailField = $('#email');
+    const phoneField = $('#phone');
+    const dateField  = $('#date');
+    const typeField  = $('#type');
+    const msgField   = $('#message');
+    const waBtn      = $('#waBtn');
+    const gmBtn      = $('#gmBtn');
+
+    const WHATSAPP_NUMBER = '254720281227';
+    const GMAIL_ADDRESS   = 'Maruragardens@gmail.com';
+
+    function buildMessage() {
+      let msg = 'New Wedding Enquiry — Marura Gardens\n\n';
+      msg += '*Name:* ' + nameField.value.trim() + '\n';
+      msg += '*Email:* ' + emailField.value.trim() + '\n';
+      if (phoneField.value.trim()) msg += '*Phone:* ' + phoneField.value.trim() + '\n';
+      if (dateField.value) msg += '*Preferred Date:* ' + dateField.value + '\n';
+      msg += '*Celebration:* ' + typeField.value + '\n';
+      if (msgField.value.trim()) msg += '*Details:* ' + msgField.value.trim();
+      return msg;
+    }
+
+    function validate() {
+      let valid = true;
+      [nameField, emailField].forEach(field => {
+        if (!field.value.trim()) { field.style.borderBottomColor = '#b4553f'; valid = false; }
+        else field.style.borderBottomColor = '';
+      });
+      if (emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
+        emailField.style.borderBottomColor = '#b4553f'; valid = false;
+      }
+      const phone = phoneField.value.trim();
+      if (phone && !/^\+?[\d\s().-]{7,20}$/.test(phone)) {
+        phoneField.style.borderBottomColor = '#b4553f'; valid = false;
+      } else phoneField.style.borderBottomColor = '';
+      return valid;
+    }
+
+    function showSuccess(text) {
+      success.textContent = text;
+      success.classList.add('is-on');
+      setTimeout(() => success.classList.remove('is-on'), 8000);
+    }
+
+    waBtn.addEventListener('click', () => {
+      if (!validate()) return;
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildMessage()), '_blank');
+      showSuccess('WhatsApp opened — send your message to complete the enquiry.');
+    });
+
+    gmBtn.addEventListener('click', () => {
+      if (!validate()) return;
+      const subject = 'Marura Gardens — Wedding Enquiry (' + (typeField.value || 'Celebration') + ')';
+      const body = buildMessage();
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1' +
+                  '&to=' + encodeURIComponent(GMAIL_ADDRESS) +
+                  '&su=' + encodeURIComponent(subject) +
+                  '&body=' + encodeURIComponent(body);
+      window.open(url, '_blank');
+      showSuccess('Gmail opened — send your email to complete the enquiry.');
+    });
+  })();
+
+  /* ── SMOOTH ANCHORS ── */
+  (function anchors() {
+    if (reduceMotion) return;
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#' || id.length < 2) return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
