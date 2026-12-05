@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Contact &amp; Visit — Marura Gardens</title>
+<meta name="description" content="Get in touch with Marura Gardens — call, WhatsApp, email or visit us in Kenya's North Rift. Enquire about weddings, stays, events and celebrations." />
+<meta name="theme-color" content="#12302a" />
+<meta property="og:title" content="Contact &amp; Visit — Marura Gardens" />
+<meta property="og:description" content="Reach Marura Gardens — call, WhatsApp, email, or plan a visit to our four-acre gardens in the North Rift." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   00 · DESIGN TOKENS
+   ══════════════════════════════════════════════════════════ */
+:root{
+  --ink:#0a1310;
+  --forest:#12302a;
+  --forest-2:#1b4238;
+  --moss:#7c9070;
+  --bone:#f2ede2;
+  --paper:#faf7f0;
+  --gold:#c0a87a;
+  --gold-2:#e3d6ba;
+
+  --line:rgba(18,48,42,.16);
+  --line-d:rgba(250,247,240,.16);
+
+  --display:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-2:cubic-bezier(.77,0,.18,1);
+  --gut:clamp(1.25rem,4vw,4.5rem);
+  --max:1480px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   01 · RESET & BASE
+   ══════════════════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--forest);
+  font-size:clamp(.95rem,.32vw + .87rem,1.05rem);
+  line-height:1.75;
+  font-weight:300;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+body.is-locked{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--forest);color:var(--paper)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+section[id]{scroll-margin-top:90px}
+
+/* ══════════════════════════════════════════════════════════
+   02 · TYPOGRAPHY SYSTEM
+   ══════════════════════════════════════════════════════════ */
+h1,h2,h3,h4{
+  font-family:var(--display);
+  font-weight:300;
+  line-height:1.02;
+  letter-spacing:-.025em;
+  color:var(--forest);
+  text-wrap:balance;
+}
+h1{font-size:clamp(2.6rem,8.2vw,7.4rem);line-height:.94;letter-spacing:-.035em}
+h2{font-size:clamp(2.1rem,5vw,4.2rem)}
+h3{font-size:clamp(1.35rem,2.3vw,2rem);font-weight:400;line-height:1.12}
+h4{font-size:1rem;font-weight:500;font-family:var(--sans)}
+em{font-style:italic;color:var(--moss)}
+
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.9rem;
+  font-family:var(--mono);font-size:.66rem;font-weight:400;
+  letter-spacing:.24em;text-transform:uppercase;
+  color:var(--moss);line-height:1;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.55;flex-shrink:0}
+.eyebrow i{font-style:normal;color:var(--gold);letter-spacing:.12em}
+.eyebrow--light{color:var(--gold-2)}
+.eyebrow--light i{color:var(--gold)}
+
+.sec-head{max-width:60ch;margin-bottom:clamp(2.5rem,5vw,4.5rem);display:grid;gap:1.3rem}
+.sec-head h2{margin-top:.2rem}
+.sec-head p{max-width:50ch;color:rgba(18,48,42,.68);font-size:1.02rem}
+
+/* ══════════════════════════════════════════════════════════
+   03 · BUTTONS & LINKS
+   ══════════════════════════════════════════════════════════ */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  gap:.8rem;padding:1.1rem 2.1rem;
+  font-family:var(--mono);font-size:.68rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;line-height:1;
+  border:1px solid currentColor;overflow:hidden;isolation:isolate;
+  transition:color .5s var(--ease),border-color .5s var(--ease);
+  white-space:nowrap;
+}
+.btn>span{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.7rem}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  transform:translateY(101%);
+  transition:transform .62s var(--ease-2);
+}
+.btn:hover::before{transform:translateY(0)}
+.btn i{font-size:.72em;transition:transform .45s var(--ease)}
+.btn:hover i{transform:translateX(4px)}
+.btn svg{width:1.05em;height:1.05em;flex-shrink:0;fill:currentColor;display:block}
+
+.btn--light{color:var(--paper);border-color:rgba(250,247,240,.45)}
+.btn--light::before{background:var(--paper)}
+.btn--light:hover{color:var(--forest);border-color:var(--paper)}
+
+.btn--dark{color:var(--forest);border-color:var(--forest)}
+.btn--dark::before{background:var(--forest)}
+.btn--dark:hover{color:var(--paper);border-color:var(--forest)}
+
+.btn--gold{color:var(--gold-2);border-color:rgba(192,168,122,.5)}
+.btn--gold::before{background:var(--gold)}
+.btn--gold:hover{color:var(--ink);border-color:var(--gold)}
+
+/* ══════════════════════════════════════════════════════════
+   04 · CURSOR / LOADER / PROGRESS
+   ══════════════════════════════════════════════════════════ */
+.cursor{position:fixed;top:0;left:0;z-index:9998;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
+.cursor__dot{
+  position:absolute;translate:-50% -50%;
+  width:8px;height:8px;border-radius:50%;
+  background:#fff;mix-blend-mode:difference;
+  transition:width .4s var(--ease),height .4s var(--ease);
+}
+.cursor.is-on{opacity:1}
+.cursor.is-grow .cursor__dot{width:64px;height:64px}
+
+.loader{
+  position:fixed;inset:0;z-index:9999;background:var(--forest);
+  display:grid;place-items:center;
+  clip-path:inset(0 0 0 0);
+  transition:clip-path 1.05s var(--ease-2);
+}
+.loader.is-done{clip-path:inset(0 0 100% 0);pointer-events:none}
+.loader__inner{width:min(300px,68vw);text-align:center}
+.loader__brand{font-family:var(--display);font-size:1.55rem;letter-spacing:.06em;color:var(--gold-2)}
+.loader__bar{height:1px;background:rgba(250,247,240,.14);margin:1.7rem 0 1rem;overflow:hidden}
+.loader__bar i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+.loader__count{font-family:var(--mono);font-size:.66rem;letter-spacing:.28em;color:rgba(250,247,240,.45)}
+
+.progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:950;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .1s linear;
+}
+
+/* ══════════════════════════════════════════════════════════
+   05 · NAVIGATION
+   ══════════════════════════════════════════════════════════ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:900;
+  padding-block:1.6rem;color:var(--paper);
+  transition:padding .55s var(--ease),background .55s var(--ease),
+             color .55s var(--ease),box-shadow .55s var(--ease);
+}
+.nav.is-scrolled{
+  padding-block:.8rem;
+  background:rgba(250,247,240,.86);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);
+  backdrop-filter:blur(20px) saturate(1.5);
+  color:var(--forest);
+  box-shadow:0 1px 0 rgba(18,48,42,.09);
+}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:2rem}
+
+.logo{
+  display:inline-flex;align-items:center;gap:.75rem;
+  font-family:var(--display);
+  font-size:clamp(1.02rem,2.5vw,1.45rem);
+  letter-spacing:-.01em;font-weight:400;
+  min-width:0;
+}
+.logo__mark{
+  width:clamp(38px,4.6vw,48px);
+  height:clamp(38px,4.6vw,48px);
+  flex-shrink:0;
+  object-fit:cover;
+  object-position:center;
+  border-radius:12px;
+  background:var(--forest);
+  border:1px solid rgba(192,168,122,.5);
+  box-shadow:0 8px 20px -12px rgba(10,19,16,.75);
+  transition:transform .6s var(--ease),box-shadow .6s var(--ease);
+}
+.logo:hover .logo__mark{
+  transform:scale(1.06) rotate(-6deg);
+  box-shadow:0 12px 26px -12px rgba(10,19,16,.85);
+}
+@media (max-width:400px){
+  .logo span{font-size:.95rem}
+}
+
+.nav__links{display:flex;align-items:center;gap:2.1rem}
+.nav__links a{
+  position:relative;font-family:var(--mono);font-size:.66rem;
+  letter-spacing:.19em;text-transform:uppercase;opacity:.82;
+  transition:opacity .4s var(--ease);
+}
+.nav__links a::after{
+  content:"";position:absolute;left:0;bottom:-6px;height:1px;width:0;
+  background:var(--gold);transition:width .45s var(--ease);
+}
+.nav__links a:hover{opacity:1}
+.nav__links a:hover::after,
+.nav__links a.is-active::after{width:100%}
+.nav__links a.is-active{opacity:1}
+
+.nav__cta{
+  font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;padding:.8rem 1.5rem;border:1px solid currentColor;
+  transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease);
+}
+.nav__cta:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+
+.burger{display:none;width:44px;height:44px;place-items:center;position:relative}
+.burger span{
+  display:block;width:24px;height:1px;background:currentColor;
+  transition:transform .45s var(--ease),opacity .3s;
+}
+.burger span+span{margin-top:6px}
+body.menu-open .burger span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+body.menu-open .burger span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+
+.mobile-menu{
+  position:fixed;inset:0;z-index:890;background:var(--forest);color:var(--paper);
+  display:flex;flex-direction:column;justify-content:center;gap:.4rem;
+  padding:var(--gut);
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .8s var(--ease-2);
+}
+body.menu-open .mobile-menu{clip-path:inset(0 0 0 0)}
+.mobile-menu a{
+  font-family:var(--display);font-size:clamp(1.9rem,8vw,3rem);
+  font-weight:300;line-height:1.35;letter-spacing:-.02em;
+  opacity:0;transform:translateY(24px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s;
+}
+body.menu-open .mobile-menu a{opacity:1;transform:none}
+.mobile-menu a:hover{color:var(--gold-2)}
+.mobile-menu__foot{
+  margin-top:2.5rem;font-family:var(--mono);font-size:.68rem;
+  letter-spacing:.16em;color:rgba(250,247,240,.45);line-height:2.2;
+}
+
+/* ══════════════════════════════════════════════════════════
+   06 · PAGE HERO — no image, strong type (deliberate)
+   ══════════════════════════════════════════════════════════ */
+.page-hero{
+  position:relative;
+  padding-block:clamp(9rem,18vh,12rem) clamp(4rem,8vw,7rem);
+  background:var(--forest);color:var(--paper);overflow:hidden;isolation:isolate;
+}
+.page-hero::before{
+  content:"";position:absolute;inset:0;z-index:-2;
+  background:
+    radial-gradient(70% 60% at 90% 10%,rgba(192,168,122,.18) 0%,transparent 55%),
+    radial-gradient(60% 50% at 0% 100%,rgba(124,144,112,.12) 0%,transparent 55%);
+}
+.page-hero__watermark{
+  position:absolute;left:-3%;bottom:-8%;z-index:-1;
+  font-family:var(--display);font-weight:400;font-style:italic;
+  font-size:clamp(8rem,30vw,26rem);line-height:.78;letter-spacing:-.04em;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(227,214,186,.07);
+  user-select:none;pointer-events:none;white-space:nowrap;
+}
+
+.page-hero__inner{
+  display:grid;grid-template-columns:1.4fr 1fr;
+  gap:clamp(2.5rem,6vw,6rem);align-items:end;
+}
+.page-hero__copy{display:grid;gap:clamp(1.2rem,2.4vw,1.9rem);align-content:start;max-width:720px}
+.page-hero__title{
+  color:var(--paper);max-width:14ch;
+  font-size:clamp(2.6rem,7vw,6rem);
+}
+.page-hero__title em{color:var(--gold-2)}
+.page-hero__lede{
+  max-width:48ch;color:rgba(250,247,240,.78);
+  font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.8;
+}
+
+.crumbs{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(250,247,240,.5);
+  margin-bottom:.2rem;
+}
+.crumbs a{transition:color .3s var(--ease)}
+.crumbs a:hover{color:var(--gold-2)}
+.crumbs span[aria-current]{color:var(--gold-2)}
+
+/* contact card in hero (right column) */
+.page-hero__card{
+  display:grid;gap:1.1rem;
+  padding:clamp(1.6rem,2.6vw,2.2rem);
+  background:rgba(250,247,240,.04);
+  border:1px solid rgba(250,247,240,.12);
+  align-self:end;
+}
+.page-hero__card h3{
+  color:var(--paper);font-size:1.2rem;
+  font-family:var(--mono);font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  margin-bottom:.4rem;
+}
+.hcard-link{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-block:.9rem;border-bottom:1px solid rgba(250,247,240,.1);
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+  color:rgba(250,247,240,.75);
+  transition:color .35s var(--ease),gap .35s var(--ease);
+}
+.hcard-link:last-child{border-bottom:none;padding-bottom:0}
+.hcard-link:hover{color:var(--gold-2)}
+.hcard-link span{display:inline-flex;align-items:center;gap:.9rem}
+.hcard-link i.hcard-icon{color:var(--gold);width:16px;font-size:.85rem}
+.hcard-link i.hcard-arrow{
+  opacity:.5;font-size:.75rem;
+  transition:transform .4s var(--ease),opacity .4s var(--ease);
+}
+.hcard-link:hover i.hcard-arrow{opacity:1;transform:translateX(4px)}
+
+/* ══════════════════════════════════════════════════════════
+   07 · PRIMARY CONTACT METHODS (3 big cards)
+   ══════════════════════════════════════════════════════════ */
+.reach{
+  padding-block:clamp(4.5rem,10vw,8rem);
+  background:var(--paper);
+}
+.reach__grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:clamp(1.4rem,2.6vw,2.4rem);
+}
+.reach__card{
+  position:relative;display:grid;gap:1.1rem;align-content:start;
+  padding:clamp(2rem,3.4vw,3rem);
+  background:var(--bone);
+  border:1px solid var(--line);
+  transition:transform .5s var(--ease),border-color .5s var(--ease),
+             background .5s var(--ease),box-shadow .5s var(--ease);
+  isolation:isolate;overflow:hidden;
+}
+.reach__card::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--forest);
+  transform:translateY(101%);
+  transition:transform .55s var(--ease-2);
+}
+.reach__card:hover{
+  color:var(--paper);
+  border-color:var(--forest);
+  transform:translateY(-4px);
+  box-shadow:0 40px 70px -50px rgba(10,19,16,.5);
+}
+.reach__card:hover::before{transform:translateY(0)}
+
+.reach__icon{
+  width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;
+  background:var(--paper);color:var(--forest);
+  font-size:1.15rem;
+  border:1px solid var(--line);
+  transition:background .5s var(--ease),border-color .5s var(--ease),
+             color .5s var(--ease);
+}
+.reach__card:hover .reach__icon{
+  background:var(--gold);border-color:var(--gold);color:var(--ink);
+}
+.reach__label{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--moss);
+  transition:color .5s var(--ease);
+}
+.reach__card:hover .reach__label{color:var(--gold-2)}
+.reach__title{
+  font-family:var(--display);font-size:clamp(1.3rem,2vw,1.7rem);
+  font-weight:400;letter-spacing:-.02em;line-height:1.15;
+  color:var(--forest);transition:color .5s var(--ease);
+}
+.reach__card:hover .reach__title{color:var(--paper)}
+.reach__detail{
+  font-size:.92rem;color:rgba(18,48,42,.7);
+  transition:color .5s var(--ease);
+}
+.reach__card:hover .reach__detail{color:rgba(250,247,240,.72)}
+.reach__link{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;margin-top:.6rem;padding-bottom:.4rem;
+  border-bottom:1px solid currentColor;
+  color:var(--forest);
+  transition:color .5s var(--ease),gap .4s var(--ease);
+  justify-self:start;
+}
+.reach__card:hover .reach__link{color:var(--gold-2)}
+.reach__link:hover{gap:1.1rem}
+.reach__link i{font-size:.75em}
+
+/* ══════════════════════════════════════════════════════════
+   08 · THE FORM (big, primary action)
+   ══════════════════════════════════════════════════════════ */
+.form-section{
+  padding-block:clamp(4.5rem,10vw,8rem);
+  background:var(--bone);
+}
+.form-section__grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+  gap:clamp(2.4rem,6vw,6rem);align-items:start;
+}
+.form-section__copy{display:grid;gap:1.3rem;align-content:start;position:sticky;top:120px}
+.form-section__copy h2{max-width:14ch}
+.form-section__copy p{max-width:44ch;color:rgba(18,48,42,.7)}
+
+.form-section__notes{
+  display:grid;gap:1.1rem;
+  margin-top:.9rem;padding-top:1.4rem;
+  border-top:1px solid var(--line);
+}
+.f-note{
+  display:grid;gap:.3rem;
+}
+.f-note strong{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--moss);font-weight:500;
+}
+.f-note span{font-size:.92rem;color:rgba(18,48,42,.72)}
+
+/* the form itself */
+.form{display:grid;gap:1.4rem}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.field{display:grid;gap:.5rem}
+.field label{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;
+  text-transform:uppercase;color:rgba(18,48,42,.5);
+}
+.field input,.field select,.field textarea{
+  font-family:var(--sans);font-size:1rem;font-weight:300;color:var(--forest);
+  background:transparent;border:none;border-bottom:1px solid var(--line);
+  padding:.85rem 0;outline:none;border-radius:0;
+  transition:border-color .4s var(--ease);
+  width:100%;
+}
+.field textarea{resize:vertical;min-height:110px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--forest)}
+.field input::placeholder,.field textarea::placeholder{color:rgba(18,48,42,.3)}
+
+.form__actions{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:.4rem;
+}
+.form__note{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  color:rgba(18,48,42,.42);line-height:1.9;
+}
+.form__success{
+  display:none;padding:1.1rem 1.3rem;border:1px solid var(--moss);
+  background:rgba(124,144,112,.1);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;
+  color:var(--forest);
+}
+.form__success.is-on{display:block}
+
+.btn--wa{border-color:#25D366;color:#128C7E;background:transparent}
+.btn--wa::before{background:#25D366}
+.btn--wa:hover{color:#fff;border-color:#25D366}
+.btn--gm{border-color:#EA4335;color:#EA4335;background:transparent}
+.btn--gm::before{background:#EA4335}
+.btn--gm:hover{color:#fff;border-color:#EA4335}
+
+/* ══════════════════════════════════════════════════════════
+   09 · VISIT US (map card + details)
+   ══════════════════════════════════════════════════════════ */
+.visit{
+  padding-block:clamp(5rem,11vw,9rem);
+  background:var(--paper);
+}
+.visit__grid{
+  display:grid;grid-template-columns:1.15fr .85fr;
+  gap:clamp(2rem,5vw,5rem);align-items:stretch;
+}
+.visit__map{
+  position:relative;aspect-ratio:4/3;min-height:360px;
+  background:var(--forest);overflow:hidden;
+  display:grid;place-items:center;
+  border:1px solid var(--line);
+}
+/* decorative grid lines like a map */
+.visit__map::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(to right,rgba(227,214,186,.06) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(227,214,186,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.visit__map::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 55% 45%,rgba(192,168,122,.2) 0%,transparent 45%);
+  pointer-events:none;
+}
+.map-pin{
+  position:relative;z-index:1;display:grid;place-items:center;
+  width:80px;height:80px;border-radius:50%;
+  background:var(--gold);color:var(--ink);
+  font-size:1.6rem;
+  box-shadow:0 0 0 12px rgba(192,168,122,.18),
+             0 0 0 24px rgba(192,168,122,.08);
+}
+.map-pin i{animation:pinPulse 2.4s ease-in-out infinite}
+@keyframes pinPulse{
+  0%,100%{transform:translateY(-2px)}
+  50%{transform:translateY(2px)}
+}
+.map-label{
+  position:absolute;left:clamp(1.2rem,2.4vw,2rem);bottom:clamp(1.2rem,2.4vw,2rem);
+  display:grid;gap:.3rem;
+  color:var(--paper);
+}
+.map-label b{
+  font-family:var(--display);font-size:1.2rem;font-weight:400;
+  letter-spacing:-.01em;
+}
+.map-label span{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--gold-2);
+}
+.map-coords{
+  position:absolute;right:clamp(1.2rem,2.4vw,2rem);top:clamp(1.2rem,2.4vw,2rem);
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;
+  color:rgba(250,247,240,.55);
+}
+
+.visit__details{display:grid;gap:clamp(1.4rem,2.4vw,2rem);align-content:start}
+.visit__block{display:grid;gap:.5rem;padding-bottom:clamp(1.2rem,2vw,1.6rem);border-bottom:1px solid var(--line)}
+.visit__block:last-child{border-bottom:none;padding-bottom:0}
+.visit__label{
+  display:flex;align-items:center;gap:.8rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--moss);
+}
+.visit__label i{color:var(--gold);font-size:.82rem}
+.visit__content{
+  font-family:var(--display);font-size:1.05rem;color:var(--forest);
+  line-height:1.55;letter-spacing:-.005em;
+}
+.visit__content em{color:var(--moss);font-style:italic}
+.visit__cta{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* ══════════════════════════════════════════════════════════
+   10 · BEFORE YOU ASK (FAQ)
+   ══════════════════════════════════════════════════════════ */
+.faq{
+  padding-block:clamp(5rem,11vw,9rem);
+  background:var(--bone);
+}
+.faq__grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;
+  gap:clamp(2.4rem,6vw,6rem);align-items:start;
+}
+.faq__copy{display:grid;gap:1.3rem;align-content:start;position:sticky;top:120px}
+.faq__copy h2{max-width:14ch}
+.faq__copy p{max-width:44ch;color:rgba(18,48,42,.7)}
+.faq__aside{
+  margin-top:1.4rem;padding-top:1.4rem;
+  border-top:1px solid var(--line);
+  display:grid;gap:.6rem;
+}
+.faq__aside p{font-size:.92rem;color:rgba(18,48,42,.7);max-width:36ch}
+.faq__aside a{
+  font-family:var(--mono);font-size:.66rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--forest);
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding-bottom:.3rem;border-bottom:1px solid currentColor;
+  transition:gap .4s var(--ease),color .4s var(--ease);
+  justify-self:start;margin-top:.3rem;
+}
+.faq__aside a:hover{gap:1rem;color:var(--gold)}
+
+/* accordion */
+.faq__list{display:grid}
+.faq__item{
+  border-top:1px solid var(--line);
+}
+.faq__item:last-child{border-bottom:1px solid var(--line)}
+.faq__q{
+  width:100%;text-align:left;
+  display:flex;align-items:center;justify-content:space-between;gap:1.4rem;
+  padding:clamp(1.2rem,2.4vw,1.7rem) 0;
+  font-family:var(--display);font-size:clamp(1.05rem,1.6vw,1.25rem);
+  font-weight:400;letter-spacing:-.01em;line-height:1.3;
+  color:var(--forest);
+  transition:color .35s var(--ease);
+}
+.faq__q:hover{color:var(--moss)}
+.faq__q i{
+  flex-shrink:0;font-size:.85rem;color:var(--gold);
+  transition:transform .45s var(--ease);
+}
+.faq__item.is-open .faq__q i{transform:rotate(45deg)}
+.faq__a{
+  overflow:hidden;
+  max-height:0;
+  transition:max-height .55s var(--ease);
+}
+.faq__a p{
+  padding-bottom:clamp(1.2rem,2.4vw,1.7rem);
+  color:rgba(18,48,42,.7);font-size:.95rem;max-width:60ch;
+  line-height:1.75;
+}
+
+/* ══════════════════════════════════════════════════════════
+   11 · FULL-BLEED QUIET IMAGE
+   ══════════════════════════════════════════════════════════ */
+.quiet{
+  position:relative;aspect-ratio:21/9;
+  overflow:hidden;background:var(--ink);
+}
+.quiet img{
+  width:100%;height:100%;object-fit:cover;object-position:center 45%;
+  transform:scale(1.03);transition:transform 2.2s var(--ease);
+}
+.quiet:hover img{transform:scale(1.07)}
+.quiet__veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,19,16,.7) 0%,rgba(10,19,16,.1) 45%,transparent 75%);
+  pointer-events:none;
+}
+.quiet__quote{
+  position:absolute;left:clamp(1.5rem,5vw,5rem);right:clamp(1.5rem,5vw,5rem);
+  bottom:clamp(1.5rem,4vw,3.4rem);
+  max-width:760px;
+  font-family:var(--display);font-style:italic;font-weight:300;
+  font-size:clamp(1.2rem,2.4vw,1.9rem);line-height:1.3;
+  letter-spacing:-.015em;color:var(--paper);text-wrap:balance;
+}
+
+/* ══════════════════════════════════════════════════════════
+   12 · OR DROP BY (final CTA)
+   ══════════════════════════════════════════════════════════ */
+.dropby{
+  padding-block:clamp(5rem,11vw,9rem);
+  background:var(--paper);
+}
+.dropby__inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(2.4rem,6vw,6rem);align-items:center;
+}
+.dropby__copy{display:grid;gap:1.4rem;align-content:center;max-width:48ch}
+.dropby__copy h2{font-size:clamp(2rem,4.4vw,3.6rem);max-width:14ch}
+.dropby__copy p{color:rgba(18,48,42,.7)}
+.dropby__hours{
+  display:grid;gap:.5rem;
+  padding-block:1.2rem;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  margin-top:.4rem;
+}
+.dropby__hours div{
+  display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;
+  color:rgba(18,48,42,.72);
+}
+.dropby__hours b{
+  font-family:var(--display);font-size:.95rem;font-weight:400;
+  color:var(--forest);letter-spacing:0;
+}
+.dropby__media{
+  position:relative;aspect-ratio:4/5;
+  overflow:hidden;background:var(--bone);
+  box-shadow:0 60px 100px -60px rgba(10,19,16,.5);
+}
+.dropby__media img{
+  width:100%;height:100%;object-fit:cover;
+  transform:scale(1.03);transition:transform 1.8s var(--ease);
+}
+.dropby__media:hover img{transform:scale(1.07)}
+.dropby__media::after{
+  content:"";position:absolute;inset:0;
+  border:1px solid rgba(192,168,122,.28);
+  margin:1rem;pointer-events:none;
+}
+
+/* ══════════════════════════════════════════════════════════
+   13 · FOOTER
+   ══════════════════════════════════════════════════════════ */
+.footer{background:var(--ink);color:rgba(250,247,240,.6);padding-block:clamp(3.5rem,7vw,6rem) 2rem}
+.footer__grid{
+  display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;
+  gap:clamp(2rem,4vw,3.5rem);margin-bottom:clamp(2.5rem,5vw,4rem);
+}
+.footer__brand h3{color:var(--paper);font-size:1.75rem;margin-bottom:1rem;font-weight:300}
+.footer__brand p{font-size:.92rem;max-width:34ch;color:rgba(250,247,240,.45);margin-bottom:1.6rem}
+.footer__contact{display:grid;gap:.6rem}
+.footer__contact span{
+  display:flex;align-items:center;gap:.8rem;
+  font-size:.88rem;color:rgba(250,247,240,.55);
+}
+.footer__contact i{color:var(--gold);width:16px;font-size:.8rem}
+.footer h4{
+  font-family:var(--mono);font-size:.62rem;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold-2);margin-bottom:1.2rem;
+}
+.footer__links a{
+  display:block;font-size:.88rem;color:rgba(250,247,240,.5);
+  margin-bottom:.65rem;
+  transition:color .35s var(--ease),transform .35s var(--ease);
+}
+.footer__links a:hover{color:var(--paper);transform:translateX(4px)}
+.footer__links i{color:var(--gold);margin-right:.6rem;font-size:.78rem;width:14px}
+.footer__bottom{
+  border-top:1px solid rgba(250,247,240,.09);padding-top:1.6rem;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;
+  color:rgba(250,247,240,.32);text-transform:uppercase;
+}
+
+/* ══════════════════════════════════════════════════════════
+   14 · REVEAL ANIMATIONS
+   ══════════════════════════════════════════════════════════ */
+[data-reveal]{
+  opacity:0;transform:translateY(34px);
+  transition:opacity 1s var(--ease),transform 1s var(--ease);
+  transition-delay:var(--delay,0s);
+}
+[data-reveal].in{opacity:1;transform:none}
+
+[data-reveal="clip"]{
+  opacity:1;transform:none;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path 1.2s var(--ease-2);
+  transition-delay:var(--delay,0s);
+}
+[data-reveal="clip"].in{clip-path:inset(0 0 0 0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+  [data-reveal],[data-reveal="clip"]{opacity:1;transform:none;clip-path:none}
+}
+
+/* ══════════════════════════════════════════════════════════
+   15 · RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+@media (max-width:1180px){
+  .footer__grid{grid-template-columns:1fr 1fr}
+  .reach__grid{grid-template-columns:repeat(3,1fr)}
+  .reach__card{padding:1.4rem}
+}
+
+@media (max-width:980px){
+  .nav__links{display:none}
+  .burger{display:grid}
+
+  .page-hero__inner{grid-template-columns:1fr;gap:2rem}
+  .page-hero__card{max-width:520px}
+
+  .reach__grid{grid-template-columns:1fr;gap:1.2rem}
+
+  .form-section__grid{grid-template-columns:1fr;gap:2rem}
+  .form-section__copy{position:static}
+
+  .visit__grid{grid-template-columns:1fr;gap:2rem}
+  .visit__map{aspect-ratio:16/10}
+
+  .faq__grid{grid-template-columns:1fr;gap:2rem}
+  .faq__copy{position:static}
+
+  .dropby__inner{grid-template-columns:1fr;gap:2.4rem}
+  .dropby__media{aspect-ratio:4/3;max-width:640px}
+
+  .quiet{aspect-ratio:16/9}
+
+  .footer__grid{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:640px){
+  .page-hero__image{aspect-ratio:4/3}
+
+  .form__row{grid-template-columns:1fr}
+
+  .visit__map{aspect-ratio:4/3}
+  .map-pin{width:64px;height:64px;font-size:1.3rem}
+
+  .dropby__media{aspect-ratio:4/3}
+
+  .quiet{aspect-ratio:4/3}
+  .quiet__quote{font-size:1.1rem}
+
+  .footer__grid{grid-template-columns:1fr;gap:2.2rem}
+  .footer__bottom{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__dot"></span></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ═══════════ LOADER ═══════════ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <div class="loader__brand">Marura Gardens</div>
+    <div class="loader__bar"><i id="loaderBar"></i></div>
+    <div class="loader__count" id="loaderCount">00</div>
+  </div>
+</div>
+
+<a href="#main" class="skip-link" style="position:absolute;left:-9999px;top:0;background:var(--forest);color:var(--paper);padding:1rem 1.5rem;z-index:10000" onfocus="this.style.left='1rem';this.style.top='1rem'" onblur="this.style.left='-9999px'">Skip to content</a>
+
+<!-- ═══════════ NAV ═══════════ -->
+<header class="nav" id="nav">
+  <div class="wrap nav__inner">
+    <a href="index.html" class="logo" aria-label="Marura Gardens home">
+      <img class="logo__mark"
+           src="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg"
+           alt="" width="48" height="48" decoding="async" />
+      <span>Marura Gardens</span>
+    </a>
+
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="experiences.html">Experiences</a>
+      <a href="weddings.html">Weddings</a>
+    
+      <a href="events.html">Events</a>
+           <a href="contacts.html">Contact us</a>
+    </nav>
+
+    <a href="contacts.html" class="nav__cta" id="navCta">Plan a Visit</a>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════ MOBILE MENU ═══════════ -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="index.html">Home</a>
+  <a href="experiences.html">Experiences</a>
+  <a href="weddings.html">Weddings</a>
+  
+  <a href="events.html">Events</a>
+       <a href="contacts.html">Contact us</a>
+  <a href="contacts.html">Contact</a>
+  <div class="mobile-menu__foot">
+    North Rift · Kenya<br>
+   Maruragardens@gmail.com<br>
+    +254720281227
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ═══════════ PAGE HERO ═══════════ -->
+<section class="page-hero">
+  <span class="page-hero__watermark" aria-hidden="true">Contact</span>
+
+  <div class="wrap">
+    <div class="page-hero__inner">
+      <div class="page-hero__copy">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Contact</span>
+        </nav>
+        <span class="eyebrow eyebrow--light" data-reveal><i>01</i> Get in touch</span>
+        <h1 class="page-hero__title" data-reveal style="--delay:.08s">
+          Let's <em>talk.</em>
+        </h1>
+        <p class="page-hero__lede" data-reveal style="--delay:.16s">
+          Whether you're planning a wedding, booking a stay, or just want to
+          walk the grounds — pick the way that suits you best. We reply
+          within one working day.
+        </p>
+      </div>
+
+      <aside class="page-hero__card" data-reveal="clip" style="--delay:.12s" aria-label="Quick contact">
+        <h3>Direct lines</h3>
+
+        <a href="tel:+254720281227" class="hcard-link">
+          <span><i class="fas fa-phone-alt hcard-icon"></i>+254 720 281 227</span>
+          <i class="fas fa-arrow-right hcard-arrow"></i>
+        </a>
+
+        <a href="https://wa.me/254720281227" class="hcard-link" target="_blank" rel="noopener">
+          <span><i class="fab fa-whatsapp hcard-icon"></i>WhatsApp us</span>
+          <i class="fas fa-arrow-right hcard-arrow"></i>
+        </a>
+
+        <a href="mailto:Maruragardens@gmail.com" class="hcard-link">
+          <span><i class="fas fa-envelope hcard-icon"></i>Maruragardens@gmail.com</span>
+          <i class="fas fa-arrow-right hcard-arrow"></i>
+        </a>
+
+        <a href="#visit" class="hcard-link">
+          <span><i class="fas fa-map-marker-alt hcard-icon"></i>North Rift, Kenya</span>
+          <i class="fas fa-arrow-right hcard-arrow"></i>
+        </a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REACH US (3 cards) ═══════════ -->
+<section class="reach">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>02</i> Ways to reach us</span>
+      <h2>Three ways in. <em>All of them answered.</em></h2>
+      <p>We don't outsource. Every message reaches the same small team.</p>
+    </header>
+
+    <div class="reach__grid">
+      <article class="reach__card" data-reveal style="--delay:.05s">
+        <div class="reach__icon"><i class="fas fa-phone-alt"></i></div>
+        <span class="reach__label">01 — Call</span>
+        <h3 class="reach__title">Call us directly.</h3>
+        <p class="reach__detail">Mon–Sat, 8am to 6pm. The quickest way to check availability or ask a small question.</p>
+        <a href="tel:+254720281227" class="reach__link">+254 720 281 227 <i class="fas fa-arrow-right"></i></a>
+      </article>
+
+      <article class="reach__card" data-reveal style="--delay:.12s">
+        <div class="reach__icon"><i class="fab fa-whatsapp"></i></div>
+        <span class="reach__label">02 — WhatsApp</span>
+        <h3 class="reach__title">Message us on WhatsApp.</h3>
+        <p class="reach__detail">Best for quick photos, brief questions, and dates. We typically reply within an hour during the day.</p>
+        <a href="https://wa.me/254720281227" class="reach__link" target="_blank" rel="noopener">Open a chat <i class="fas fa-arrow-right"></i></a>
+      </article>
+
+      <article class="reach__card" data-reveal style="--delay:.19s">
+        <div class="reach__icon"><i class="fas fa-envelope"></i></div>
+        <span class="reach__label">03 — Email</span>
+        <h3 class="reach__title">Send us an email.</h3>
+        <p class="reach__detail">For detailed enquiries — guest lists, dates, vendor questions. We reply within one working day.</p>
+        <a href="mailto:Maruragardens@gmail.com" class="reach__link">Maruragardens@gmail.com <i class="fas fa-arrow-right"></i></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ THE FORM ═══════════ -->
+<section class="form-section" id="contact">
+  <div class="wrap">
+    <div class="form-section__grid">
+      <div class="form-section__copy" data-reveal>
+        <span class="eyebrow"><i>03</i> Send a message</span>
+        <h2>Start the <em>conversation.</em></h2>
+        <p>Fill in the form and choose how you'd like to send it — WhatsApp for speed, Gmail for detail. Everything is prepared for you.</p>
+
+        <div class="form-section__notes">
+          <div class="f-note">
+            <strong>Response time</strong>
+            <span>Usually within a few hours on weekdays, the next morning on weekends.</span>
+          </div>
+          <div class="f-note">
+            <strong>What we'll ask next</strong>
+            <span>A few follow-up questions about dates, guest numbers and the kind of day you're imagining — no forms, just a conversation.</span>
+          </div>
+          <div class="f-note">
+            <strong>Or skip the form</strong>
+            <span>WhatsApp or call us directly. Details on the cards above.</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="form" id="contactForm" data-reveal style="--delay:.1s" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+        </div>
+
+        <div class="form__row">
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" placeholder="+254 7XX XXX XXX" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div class="field">
+            <label for="date">Preferred date</label>
+            <input id="date" name="date" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="type">What brings you here?</label>
+          <select id="type" name="type">
+            <option>Wedding</option>
+            <option>Engagement</option>
+            <option>Glamping / cabin stay</option>
+            <option>Family gathering</option>
+            <option>Corporate retreat</option>
+            <option>Event enquiry</option>
+            <option>Press / media</option>
+            <option>Something else</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Tell us more</label>
+          <textarea id="message" name="message" placeholder="Guest numbers, dates, the kind of day you're imagining…"></textarea>
+        </div>
+
+        <div class="form__actions">
+          <button type="button" class="btn btn--wa" id="waBtn">
+            <span>
+              <svg viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+              Send via WhatsApp
+            </span>
+          </button>
+          <button type="button" class="btn btn--gm" id="gmBtn">
+            <span>
+              <svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg>
+              Send via Gmail
+            </span>
+          </button>
+        </div>
+
+        <p class="form__note">Choose WhatsApp or Gmail to send your enquiry. We reply within one working day.</p>
+        <div class="form__success" id="formSuccess">Thank you — your enquiry has been prepared. Please complete sending via your chosen app.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ VISIT US ═══════════ -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="eyebrow"><i>04</i> Find us</span>
+      <h2> <em>one horizon.</em></h2>
+      <p>We're in Kenya's North Rift — a drive from Eldoret, easy enough for a day trip and worth it for a weekend.</p>
+    </header>
+
+    <div class="visit__grid">
+      <div class="visit__map" data-reveal aria-label="Location preview">
+        <span class="map-coords">0°12′N · 36°04′E</span>
+        <div class="map-pin"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="map-label">
+          <b>Marura Gardens</b>
+          <span>North Rift · Kenya</span>
+        </div>
+      </div>
+
+      <div class="visit__details" data-reveal style="--delay:.1s">
+        <div class="visit__block">
+          <span class="visit__label"><i class="fas fa-map-marker-alt"></i>Address</span>
+          <p class="visit__content">
+            Marura Gardens<br>
+            <em>North Rift, Kenya</em><br>
+            Off the Eldoret–Iten road
+          </p>
+        </div>
+
+        <div class="visit__block">
+          <span class="visit__label"><i class="fas fa-clock"></i>Hours</span>
+          <p class="visit__content">
+            Mon – Sat · 8am to 6pm<br>
+            Sundays · By reservation only<br>
+            <em>Event days run later</em>
+          </p>
+        </div>
+
+        <div class="visit__block">
+          <span class="visit__label"><i class="fas fa-car"></i>Getting here</span>
+          <p class="visit__content">
+            About 30 minutes from Eldoret town by car. <br>
+            Secure parking on-site for guests and visitors.
+          </p>
+          <div class="visit__cta">
+            <a href="https://maps.google.com/?q=Marura+Gardens+Kenya" target="_blank" rel="noopener" class="btn btn--dark"><span>Open in Maps <i class="fas fa-arrow-right"></i></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="faq__grid">
+      <div class="faq__copy" data-reveal>
+        <span class="eyebrow"><i>05</i> Before you ask</span>
+        <h2>The questions we <em>hear most.</em></h2>
+        <p>If your question isn't here, just message us — we'd rather answer than have you guess.</p>
+        <div class="faq__aside">
+          <p>Can't find what you're looking for?</p>
+          <a href="https://wa.me/254720281227" target="_blank" rel="noopener">Ask us on WhatsApp <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+
+      <div class="faq__list" data-reveal style="--delay:.1s">
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>How far in advance should I book a wedding?</span>
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq__a">
+            <p>For a full wedding, we recommend six to twelve months ahead — especially for Saturday dates between June and December. Smaller celebrations and mid-week ceremonies often have shorter lead times, but it's always worth asking.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>Can I bring my own caterer or vendors?</span>
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq__a">
+            <p>Yes — you're welcome to bring your own caterer, florist, photographer and other vendors. We'll share a short list of preferred vendors we've worked with well, but we don't require them.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>What happens if it rains on the day?</span>
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq__a">
+            <p>Every outdoor wedding booking includes access to the clubhouse as a rain backup. If heavy weather is forecast, we'll work with you in the 48 hours before the day to adjust the setup — either moving the ceremony indoors or shifting timing slightly.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>Can I visit before booking?</span>
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq__a">
+            <p>Absolutely — and we recommend it. Most couples and families come for a walk of the grounds before deciding. Get in touch to arrange a visit, and we'll walk you through the spaces and answer questions on the spot.</p>
+          </div>
+        </div>
+
+        <div class="faq__item">
+          <button class="faq__q" aria-expanded="false">
+            <span>Do you allow outside food and drink?</span>
+            <i class="fas fa-plus"></i>
+          </button>
+          <div class="faq__a">
+            <p>For events and stays, yes — with a few practical notes we'll share once you enquire. For camping groups, self-catering is common; for weddings, your chosen caterer handles food and bar arrangements directly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUIET FULL-BLEED IMAGE ═══════════ -->
+<section class="quiet" aria-hidden="true">
+  <img src="https://i.pinimg.com/736x/ff/07/70/ff0770f83ee2e5c7622b56f361338e2f.jpg"
+       alt="" loading="lazy" />
+  <div class="quiet__veil"></div>
+  <p class="quiet__quote">“Some places are better experienced than described. Come see it.”</p>
+</section>
+
+<!-- ═══════════ OR DROP BY ═══════════ -->
+<section class="dropby">
+  <div class="wrap dropby__inner">
+    <div class="dropby__copy" data-reveal>
+      <span class="eyebrow"><i>06</i> Or just come</span>
+      <h2>Drop in, <em>walk the grounds.</em></h2>
+      <p>You don't need an appointment for a walk. If the gates are open and the team is around, come see it in person — sometimes the place does the talking.</p>
+
+      <div class="dropby__hours">
+        <div><b>Monday – Friday</b>8:00 — 18:00</div>
+        <div><b>Saturday</b>8:00 — 18:00</div>
+        <div><b>Sunday</b>By reservation</div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:.8rem;margin-top:.4rem">
+        <a href="https://maps.google.com/?q=Marura+Gardens+Kenya" target="_blank" rel="noopener" class="btn btn--dark"><span>Open in Maps <i class="fas fa-arrow-right"></i></span></a>
+        <a href="https://wa.me/254720281227" target="_blank" rel="noopener" class="btn btn--dark"><span>WhatsApp ahead <i class="fas fa-arrow-right"></i></span></a>
+      </div>
+    </div>
+
+    <figure class="dropby__media" data-reveal="clip" style="--delay:.1s">
+      <img src="https://i.pinimg.com/736x/62/43/8c/62438c548dee7e4e32def443ac490760.jpg"
+           alt="The gardens at Marura, ready for visitors" loading="lazy" />
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img class="logo__mark" style="margin-bottom:1.2rem"
+             src="https://i.pinimg.com/736x/ca/11/67/ca1167055c2ce6c93f93d5ac9dc81d16.jpg"
+             alt="" width="48" height="48" loading="lazy" />
+        <h3>Marura Gardens</h3>
+        <p>The North Rift's premier outdoor lifestyle and events destination. Four acres of landscaped gardens, premium events, glamping and unforgettable outdoor moments.</p>
+        <div class="footer__contact">
+          <span><i class="fas fa-map-marker-alt"></i>North Rift, Kenya</span>
+          <span><i class="fas fa-phone-alt"></i>+254720281227</span>
+          <span><i class="fas fa-envelope"></i>Maruragardens@gmail.com</span>
+        </div>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <div class="footer__links">
+          <a href="experiences.html">Experiences</a>
+          <a href="weddings.html">Weddings</a>
+          <a href="stay.html">Stay</a>
+          <a href="events.html">Events</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Plan</h4>
+        <div class="footer__links">
+          <a href="#contact">Book a venue</a>
+          <a href="#contact">Cabin reservation</a>
+          <a href="#contact">Car show entry</a>
+          <a href="#contact">Family gathering</a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Connect</h4>
+        <div class="footer__links">
+          <a href="#"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+          <a href="#"><i class="fab fa-instagram"></i>Instagram</a>
+          <a href="#"><i class="fab fa-facebook"></i>Facebook</a>
+          <a href="#"><i class="fab fa-tripadvisor"></i>TripAdvisor</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Marura Gardens · Built by favourcomp experts</span>
+      <span>Designed for the extraordinary.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer  = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ── LOADER ── */
+  (function loader() {
+    const el    = $('#loader');
+    const bar   = $('#loaderBar');
+    const count = $('#loaderCount');
+    if (!el) return;
+
+    let progress = 0;
+    let finished = false;
+
+    const tick = setInterval(() => {
+      progress = Math.min(100, progress + Math.random() * 14 + 4);
+      paint();
+      if (progress >= 100) { clearInterval(tick); done(); }
+    }, 110);
+
+    function paint() {
+      count.textContent = String(Math.floor(progress)).padStart(2, '0');
+      bar.style.transform = 'scaleX(' + progress / 100 + ')';
+    }
+
+    function done() {
+      if (finished) return;
+      finished = true;
+      progress = 100; paint();
+      setTimeout(() => {
+        el.classList.add('is-done');
+        document.body.classList.add('is-ready');
+        setTimeout(() => el.remove(), 1200);
+      }, 320);
+    }
+
+    window.addEventListener('load', () => setTimeout(done, 600));
+    setTimeout(() => { clearInterval(tick); done(); }, 4200);
+  })();
+
+  /* ── NAV · SCROLL · PROGRESS ── */
+  (function nav() {
+    const nav      = $('#nav');
+    const progress = $('#progress');
+    let raf = false;
+
+    function update() {
+      const y = window.scrollY;
+      nav.classList.toggle('is-scrolled', y > 40);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      raf = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!raf) { raf = true; requestAnimationFrame(update); }
+    }, { passive: true });
+
+    update();
+  })();
+
+  /* ── MOBILE MENU ── */
+  (function menu() {
+    const burger = $('#burger');
+    const panel  = $('#mobileMenu');
+    if (!burger || !panel) return;
+
+    const links = $$('a', panel);
+    links.forEach((a, i) => { a.style.transitionDelay = (0.12 + i * 0.05) + 's'; });
+
+    function setOpen(open) {
+      document.body.classList.toggle('menu-open', open);
+      document.body.classList.toggle('is-locked', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.setAttribute('aria-hidden', String(!open));
+    }
+
+    burger.addEventListener('click', () => setOpen(!document.body.classList.contains('menu-open')));
+    links.forEach(a => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setOpen(false);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980 && document.body.classList.contains('menu-open')) setOpen(false);
+    });
+  })();
+
+  /* ── SCROLL REVEALS ── */
+  (function reveals() {
+    const items = $$('[data-reveal]');
+    if (!items.length) return;
+
+    if (!('IntersectionObserver' in window) || reduceMotion) {
+      items.forEach(el => el.classList.add('in'));
+      return;
+    }
+
+    const io = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    items.forEach(el => io.observe(el));
+  })();
+
+  /* ── CUSTOM CURSOR ── */
+  (function cursor() {
+    const el = $('#cursor');
+    if (!el || !finePointer || reduceMotion) return;
+
+    let x = 0, y = 0, tx = 0, ty = 0;
+    let raf = null;
+
+    window.addEventListener('mousemove', e => {
+      tx = e.clientX; ty = e.clientY;
+      el.classList.add('is-on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+
+    function loop() {
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : null;
+    }
+
+    document.addEventListener('mouseleave', () => el.classList.remove('is-on'));
+  })();
+
+  /* ── FAQ ACCORDION ── */
+  (function faq() {
+    const items = $$('.faq__item');
+    if (!items.length) return;
+
+    items.forEach(item => {
+      const btn = $('.faq__q', item);
+      const ans = $('.faq__a', item);
+      if (!btn || !ans) return;
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        // close others (single-open behaviour)
+        items.forEach(other => {
+          if (other !== item) {
+            other.classList.remove('is-open');
+            const ob = $('.faq__q', other);
+            const oa = $('.faq__a', other);
+            if (ob && oa) {
+              ob.setAttribute('aria-expanded', 'false');
+              oa.style.maxHeight = '0';
+            }
+          }
+        });
+
+        if (isOpen) {
+          item.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+          ans.style.maxHeight = '0';
+        } else {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // keep open panels sized on resize
+    window.addEventListener('resize', () => {
+      items.forEach(item => {
+        if (item.classList.contains('is-open')) {
+          const ans = $('.faq__a', item);
+          if (ans) ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+  })();
+
+  /* ── CONTACT FORM ── */
+  (function form() {
+    const el = $('#contactForm');
+    if (!el) return;
+
+    const success    = $('#formSuccess');
+    const nameField  = $('#name');
+    const emailField = $('#email');
+    const phoneField = $('#phone');
+    const dateField  = $('#date');
+    const typeField  = $('#type');
+    const msgField   = $('#message');
+    const waBtn      = $('#waBtn');
+    const gmBtn      = $('#gmBtn');
+
+    const WHATSAPP_NUMBER = '254720281227';
+    const GMAIL_ADDRESS   = 'Maruragardens@gmail.com';
+
+    function buildMessage() {
+      let msg = 'New Contact Enquiry — Marura Gardens\n\n';
+      msg += '*Name:* ' + nameField.value.trim() + '\n';
+      msg += '*Email:* ' + emailField.value.trim() + '\n';
+      if (phoneField.value.trim()) msg += '*Phone:* ' + phoneField.value.trim() + '\n';
+      if (dateField.value) msg += '*Preferred Date:* ' + dateField.value + '\n';
+      msg += '*Type:* ' + typeField.value + '\n';
+      if (msgField.value.trim()) msg += '*Details:* ' + msgField.value.trim();
+      return msg;
+    }
+
+    function validate() {
+      let valid = true;
+      [nameField, emailField].forEach(field => {
+        if (!field.value.trim()) { field.style.borderBottomColor = '#b4553f'; valid = false; }
+        else field.style.borderBottomColor = '';
+      });
+      if (emailField.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value)) {
+        emailField.style.borderBottomColor = '#b4553f'; valid = false;
+      }
+      const phone = phoneField.value.trim();
+      if (phone && !/^\+?[\d\s().-]{7,20}$/.test(phone)) {
+        phoneField.style.borderBottomColor = '#b4553f'; valid = false;
+      } else phoneField.style.borderBottomColor = '';
+      return valid;
+    }
+
+    function showSuccess(text) {
+      success.textContent = text;
+      success.classList.add('is-on');
+      setTimeout(() => success.classList.remove('is-on'), 8000);
+    }
+
+    waBtn.addEventListener('click', () => {
+      if (!validate()) return;
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildMessage()), '_blank');
+      showSuccess('WhatsApp opened — send your message to complete the enquiry.');
+    });
+
+    gmBtn.addEventListener('click', () => {
+      if (!validate()) return;
+      const subject = 'Marura Gardens — Contact Enquiry (' + (typeField.value || 'General') + ')';
+      const body = buildMessage();
+      const url = 'https://mail.google.com/mail/?view=cm&fs=1' +
+                  '&to=' + encodeURIComponent(GMAIL_ADDRESS) +
+                  '&su=' + encodeURIComponent(subject) +
+                  '&body=' + encodeURIComponent(body);
+      window.open(url, '_blank');
+      showSuccess('Gmail opened — send your email to complete the enquiry.');
+    });
+  })();
+
+  /* ── SMOOTH ANCHORS ── */
+  (function anchors() {
+    if (reduceMotion) return;
+    $$('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#' || id.length < 2) return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+
+})();
+</script>
+</body>
+</html>
